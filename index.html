@@ -15,9 +15,9 @@
 :root{color-scheme:light dark;
   --lack:#131316;--lack2:#26262b;--lack-ink:#f4f3f0;--lack-dim:#a9a8ad;
   --blatt:#ffffff;--ink:#17171a;--dim:#5d5d66;--linie:#d9d9de;
-  --filz:#a3172d;--blau:#2350c4;--blau-hell:#e6edff;--gruen:#187a4b;--rot:#b3182f;
+  --filz:#a3172d;--blau:#2350c4;--blau-hell:#e6edff;--gruen:#187a4b;--rot:#b3182f;--orange:#a85a00;
   --titel:"Bodoni 72","Didot","Bodoni MT","Libre Bodoni",Georgia,serif;--text:"Avenir Next","Avenir","Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--aufblau:#fff;--haut:#efd9c7;--hautl:#8d6a50}
-@media(prefers-color-scheme:dark){:root{--blatt:#222226;--ink:#f1f0ed;--dim:#aeadb4;--linie:#3d3d44;--blau:#8fb0ff;--blau-hell:#2c3a63;--gruen:#5fcf98;--rot:#ff8a96;--aufblau:#101014;--haut:#8a7263;--hautl:#e0c4ae}}
+@media(prefers-color-scheme:dark){:root{--blatt:#222226;--ink:#f1f0ed;--dim:#aeadb4;--linie:#3d3d44;--blau:#8fb0ff;--blau-hell:#2c3a63;--gruen:#5fcf98;--rot:#ff8a96;--orange:#f2ab5c;--aufblau:#101014;--haut:#8a7263;--hautl:#e0c4ae}}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;background:var(--lack);color:var(--ink);font:17px/1.5 var(--text);display:flex;flex-direction:column;height:100dvh;overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -81,7 +81,7 @@ main{flex:1;min-height:0;margin:0 max(12px,env(safe-area-inset-right)) 12px max(
 .n .fi{font-weight:700;fill:var(--ink)}
 .n .kopf_,.n .hals{fill:currentColor;stroke:none}
 .n.cur{color:var(--blau)}.n.cur .sp{fill:var(--blau);fill-opacity:.13}.n.cur text{fill:var(--blau)}
-.n.ok{color:var(--gruen)}.n.bad{color:var(--rot)}
+.n.ok{color:var(--gruen)}.n.bad{color:var(--rot)}.n.aus{color:var(--orange)}
 
 .leiste{flex:none;border-top:1px solid var(--linie);padding:10px clamp(14px,2.4vw,28px) 12px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
 #status{flex:1 1 260px;min-height:48px;display:flex;align-items:center;gap:14px;font-weight:600;line-height:1.3}
@@ -146,7 +146,7 @@ main{flex:1;min-height:0;margin:0 max(12px,env(safe-area-inset-right)) 12px max(
 .balken{position:relative}.balken b{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:var(--ink)}
 .mess{font-size:14px;color:var(--dim);min-height:1.5em}
 .regler{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;margin-top:16px;max-width:440px}
-.regler label{grid-column:1/-1;font-weight:600}.regler input{width:100%;height:44px;accent-color:var(--blau);margin:0}.regler span{font-size:15px;color:var(--dim)}
+.regler label{grid-column:1/-1;font-weight:600}.regler input{width:100%;height:44px;accent-color:var(--blau);margin:0}.regler span,.regler small{font-size:15px;color:var(--dim)}.regler small{grid-column:1/-1}
 .balken i{display:block;height:100%;width:0;background:var(--gruen)}
 .warn{color:var(--rot);font-weight:600;margin-top:12px}
 
@@ -234,14 +234,15 @@ const SONGS = [
 /* Einzelton-Erkennung (McLeod Pitch Method) + Anschlag-Erkennung.
    push(buf, sr, t): buf = letzte 2048 Samples, t = Zeit in Sekunden. Liefert Ereignisse:
    {type:'note', midi, cents, t}  neuer Ton     {type:'sure', midi}  Ton stabil bestätigt
-   Die Lautstärkeschwelle (gate) richtet sich nach dem Raumgeräusch (noise), stufe 1–5 = Empfindlichkeit. */
+   Die Lautstärkeschwelle (gate) richtet sich nach dem Raumgeräusch (noise), stufe 1–7 = Empfindlichkeit.
+   erwartet = MIDI-Zahl des nächsten Tons in den Noten: Auf ihn hört die Erkennung gezielt und nachsichtiger. */
 const STUFEN = [null, // kleinste Schwelle, Abstand zum Raumgeräusch, nötige Klarheit des Tons
-  { min:.0025, k:3, klar:.88 }, { min:.0008, k:2.3, klar:.85 }, { min:.00025, k:1.8, klar:.82 }, { min:.0001, k:1.5, klar:.77 }, { min:.00004, k:1.3, klar:.7 }];
+  { min:.0025, k:3, klar:.88 }, { min:.0008, k:2.3, klar:.85 }, { min:.00025, k:1.8, klar:.82 }, { min:.0001, k:1.5, klar:.77 }, { min:.00004, k:1.3, klar:.7 }, { min:.000015, k:1.15, klar:.62 }, { min:.000005, k:1.05, klar:.54 }];
 class NoteDetector {
-  constructor() { this.offset = 0; this.stufe = 3; this.reset(); }
+  constructor() { this.offset = 0; this.stufe = 3; this.erwartet = null; this.reset(); }
   reset() {
     this.cur = null; this.cand = null; this.run = 0; this.sureSent = false;
-    this.env = []; this.noise = null; this.mins = []; this.gate = STUFEN[this.stufe].min; this.lastOnset = -9; this.fresh = false; this.last = null; this.zu = -9;
+    this.env = []; this.noise = null; this.mins = []; this.gate = STUFEN[this.stufe].min; this.lastOnset = -9; this.fresh = false; this.last = null; this.zu = -9; this.spitze = 0;
     this.level = 0; this.pitch = null; this.silent = 0;
   }
   // Tonhöhe als MIDI-Zahl mit Nachkommastellen oder null
@@ -263,58 +264,71 @@ class NoteDetector {
       let p = -1; while (i <= max && n[i] > 0) { if (n[i] >= n[i - 1] && n[i] >= n[i + 1] && (p < 0 || n[i] > n[p])) p = i; i++; }
       if (p >= min) { peaks.push(p); if (n[p] > best) best = n[p]; }
     }
-    if (best < 0.3) return null;
+    if (best < 0.3) return { midi: null, clarity: best, n };
     const p = peaks.find(q => n[q] >= best * 0.92);
     const a = n[p - 1], c = n[p], d = n[p + 1], den = a - 2 * c + d;
     const lag = den ? p + (a - d) / (2 * den) : p;
-    return { midi: 69 + 12 * Math.log2(sr / lag / 440), clarity: c };
+    return { midi: 69 + 12 * Math.log2(sr / lag / 440), clarity: c, n };
+  }
+  // Wie deutlich ist genau dieser Ton zu hören? Obertöne tieferer Vielfacher werden ausgeschlossen.
+  static klarheit(n, sr, midi) {
+    const lag = sr / (440 * 2 ** ((midi - 69) / 12)), bei = l => { let b = -1, p = 0; for (let i = Math.max(1, Math.floor(l * .985)); i <= Math.ceil(l * 1.015) && i < n.length; i++) if (n[i] > b) { b = n[i]; p = i; } return [b, p]; };
+    if (lag * 1.02 >= n.length) return null;
+    const [c, p] = bei(lag); if (!(n[p] >= n[p - 1] && n[p] >= n[p + 1]) || bei(lag / 3)[0] > c * .8 || bei(lag / 5)[0] > c * .8) return null;
+    const a = n[p - 1], d = n[p + 1], den = a - 2 * c + d;
+    return { midi: 69 + 12 * Math.log2(sr / (den ? p + (a - d) / (2 * den) : p) / 440), clarity: c };
   }
   push(buf, sr, t) {
     const out = [], N = buf.length, k = N - 1024;
     let s = 0, h = 0;
     for (let i = k; i < N; i++) { s += buf[i] * buf[i]; const d = buf[i] - buf[i - 1]; h += d * d; }
     const rms = Math.sqrt(s / 1024), hf = Math.sqrt(h / 1024);
-    this.level = rms;
-    const S = STUFEN[this.stufe], roh = NoteDetector.pitchOf(buf, sr), klar = roh ? roh.clarity : 0;
+    this.level = rms; if (rms > this.spitze) this.spitze = rms;
+    const S = STUFEN[this.stufe], roh = NoteDetector.pitchOf(buf, sr), klar = roh.clarity;
+    const z = this.erwartet === null ? null : NoteDetector.klarheit(roh.n, sr, this.erwartet + this.offset), ziel = z && z.clarity >= Math.min(S.klar * .72, .56) && z.clarity >= klar * .88 ? z : null;
     // Raumgeräusch: nur aus Momenten ohne klaren Ton lernen, damit langes Spielen die Schwelle nicht hochtreibt
-    if (klar < 0.6) this.noise = this.noise === null ? rms : this.noise + (rms - this.noise) * (rms < this.noise ? 0.1 : 0.01);
+    if (klar < 0.5 && !ziel) this.noise = this.noise === null ? rms : this.noise + (rms - this.noise) * (rms < this.noise ? 0.1 : 0.01);
     // Dauerton im Raum (Brummen, Lüfter): kleinster Pegel der letzten 8 Sekunden
     const mi = Math.floor(t * 2), lm = this.mins[this.mins.length - 1];
     if (!lm || lm.i !== mi) { this.mins.push({ i:mi, v:rms }); if (this.mins.length > 16) this.mins.shift(); } else if (rms < lm.v) lm.v = rms;
     const dauer = this.mins.length > 15 ? Math.min(...this.mins.map(m => m.v)) : 0;
-    const gate = this.gate = Math.max(S.min, (this.noise || 0) * S.k, dauer * 1.25);
+    const gate = this.gate = Math.max(S.min, (this.noise || 0) * S.k, dauer * (this.stufe > 5 ? 1.05 : 1.25)), tor = ziel ? Math.max(S.min * .7, (this.noise || 0) * Math.min(S.k, 1.08)) : gate;
     if (this.fresh && t - this.lastOnset > 0.5) this.fresh = false;
     // Anschlag = plötzlicher Anstieg gegenüber den letzten ~120 ms
     // (nur Werte nach dem letzten Anschlag, sonst zählt derselbe Anschlag doppelt)
     const past = this.env.filter(e => t - e.t < 0.13 && t - e.t > 0.012 && e.t > this.lastOnset + 0.06);
-    if (past.length > 1 && rms > gate) {
+    if (past.length > 1 && rms > tor) {
+      const g2 = (this.noise || 0) ** 2, ohne = v => Math.sqrt(Math.max(v * v - g2, g2 * .25)); // Raumgeräusch herausrechnen
       const mr = Math.min(...past.map(e => e.r)), mh = Math.min(...past.map(e => e.h));
       const k = 1 + 1.6 * Math.exp(-(t - this.lastOnset) / 0.16); // kurz nach einem Anschlag strenger
-      if (rms > mr * 1.45 * k || (hf > mh * 1.9 * k && rms > mr * 1.12 * k)) { this.lastOnset = t; this.fresh = true; this.cand = null; this.run = 0; }
+      if (rms > mr * 1.45 * k || (this.erwartet !== null && rms > mr * 1.12 && ohne(rms) > ohne(mr) * 1.6 * k) || (hf > mh * 1.9 * k && rms > mr * 1.12 * k)) { this.lastOnset = t; this.fresh = true; this.cand = null; this.run = 0; }
     }
     this.env.push({ t, r: rms, h: hf }); while (this.env.length && t - this.env[0].t > 0.2) this.env.shift();
 
-    if (rms < gate) { this.pitch = null; this.run = 0; this.cand = null; if (++this.silent > 6 && this.cur !== null) { this.last = this.cur; this.zu = t; this.cur = null; } return out; }
+    if (rms < tor) { this.pitch = null; this.run = 0; this.cand = null; if (++this.silent > 6 && this.cur !== null) { this.last = this.cur; this.zu = t; this.cur = null; } return out; }
     this.silent = 0;
-    const p = klar >= S.klar ? roh : null;
+    const p = ziel || (klar >= S.klar && roh.midi !== null ? roh : null);
     this.pitch = p;
     if (!p) { this.run = 0; this.cand = null; return out; }
     const v = p.midi - this.offset, midi = Math.round(v);
     if (midi === this.cand) this.run++; else { this.cand = midi; this.run = 1; }
     const since = t - this.lastOnset;
     if (this.run >= 3 && since > 0.03) {
+      // Gleicher Ton, aber über 28 dB leiser als sein Anschlag: Nachklang im Rauschen, kein neuer Anschlag
+      const zuletzt = this.cur !== null ? this.cur : this.last;
+      if (this.fresh && zuletzt !== null && (midi - zuletzt) % 12 === 0 && rms < this.spitze * 0.04 && t - this.startT < 10) { this.fresh = false; if (this.cur === null) { this.cur = midi; this.sureSent = true; } }
       // Ein verklingender Ton, der kurz wieder über die Schwelle kommt, ist kein neuer Anschlag
       if (this.cur === null && !this.fresh && this.last !== null && (midi - this.last) % 12 === 0 && t - this.zu < 2.5) { this.cur = midi; this.sureSent = true; }
       const sameClass = this.cur !== null && (midi - this.cur) % 12 === 0;
       if (this.fresh || this.cur === null || !sameClass) {
         // Ohne Anschlag ist ein neuer Ton verdächtig (Nachklang): länger abwarten
         if (this.fresh || this.run >= 6) {
-          this.cur = midi; this.fresh = false; this.sureSent = false; this.startT = t;
+          this.cur = midi; this.fresh = false; this.sureSent = false; this.startT = t; this.spitze = rms;
           out.push({ type: 'note', midi, cents: (v - midi) * 100, raw: p.midi, t: since < 0.35 ? this.lastOnset : t - 0.08 });
         }
       } else if (midi !== this.cur && this.run >= 5 && t - this.startT < 0.4) {
         this.cur = midi; // Oktave nachträglich korrigiert
-      } else if (!this.sureSent && midi === this.cur && t - this.startT > 0.07) {
+      } else if (!this.sureSent && midi === this.cur && t - this.startT > 0.06) {
         this.sureSent = true; out.push({ type: 'sure', midi, raw: p.midi, t });
       }
     }
@@ -376,6 +390,32 @@ function inTakte(l) {
   return { n:takte.map(t => t.join(' ')).join(' | '), qs };
 }
 
+/* Folgt dem Spieler durch die Noten. Wartet auf den nächsten Ton, springt aber mit,
+   wenn ein Ton ausgelassen oder nicht gehört wurde und es hörbar weitergeht. */
+class Folger {
+  constructor(noten, passt, springen) { this.N = noten; this.p = passt; this.springen = springen; this.start(0); }
+  start(i) { this.i = i; this.vor = null; this.sprung = null; this.gezaehlt = false; }
+  // sicher = Ton ist schon stabil erkannt. Rückgabe: art + Nummern der getroffenen (k) und ausgelassenen (aus) Noten
+  ton(m, sicher) {
+    const { N, i, p } = this; if (i >= N.length) return { art:'nichts' };
+    if (sicher && this.gezaehlt) return { art:'nichts' };
+    if (!sicher) this.gezaehlt = false;
+    if (p(m, N[i])) { this.i++; return this.ok({ art:'treffer', k:[i], aus:[] }); }
+    if (!sicher) return { art:'nichts' };
+    if (this.springen()) {
+      // gleich nach einem Sprung doch noch den ausgelassenen Ton gespielt: zurück
+      if (this.sprung !== null && p(m, N[this.sprung])) { const k = this.sprung; this.i = k + 1; return this.ok({ art:'zurueck', k:[k], aus:[] }); }
+      if (i + 1 < N.length && p(m, N[i + 1])) { this.i = i + 2; const r = this.ok({ art:'sprung', k:[i + 1], aus:[i] }); this.sprung = i; return r; }
+      // mehrere Töne verpasst: erst springen, wenn zwei Töne hintereinander passen
+      if (this.vor !== null) for (let k = 3; k <= 5 && i + k < N.length; k++) if (p(this.vor, N[i + k - 1]) && p(m, N[i + k])) {
+        this.i = i + k + 1; const aus = []; for (let j = i; j < i + k - 1; j++) aus.push(j); return this.ok({ art:'sprung', k:[i + k - 1, i + k], aus });
+      }
+    }
+    this.vor = m; return { art:'falsch' };
+  }
+  ok(r) { this.vor = null; this.sprung = null; this.gezaehlt = true; return r; }
+}
+
 </script>
 <script>
 {
@@ -411,7 +451,7 @@ const LEKTIONEN = [
 ];
 
 /* ---------- Speicher ---------- */
-const S = { fertig:{}, best:{}, namen:true, finger:true, oktave:false, klick:false, tempo:{}, stimmung:0, stufe:4 };
+const S = { fertig:{}, best:{}, namen:true, finger:true, oktave:false, klick:false, tempo:{}, stimmung:0, stufe:5, mit:true };
 try { Object.assign(S, JSON.parse(localStorage.getItem('klavier1') || '{}')); } catch (e) {}
 const sichern = () => { try { localStorage.setItem('klavier1', JSON.stringify(S)); } catch (e) {} };
 
@@ -618,7 +658,7 @@ function kopfzeile() {
 let ansicht = {};
 $('zurueck').onclick = () => start();
 $('mik').onclick = async () => { const zur = ansicht.zurueck; if (!strom) await mikAn(); mikrofon(zur); };
-function wechsel(titel, unter) { ruhe(); ziel(null); $('titel').textContent = titel; $('zurueck').hidden = !unter; $('blatt').scrollTop = 0; }
+function wechsel(titel, unter) { det.erwartet = null; ruhe(); ziel(null); $('titel').textContent = titel; $('zurueck').hidden = !unter; $('blatt').scrollTop = 0; }
 
 /* ---------- Startseite ---------- */
 const STUECKE = SONGS.map(stueck);
@@ -634,7 +674,7 @@ function start() {
   wechsel('Klavier', false); ansicht = { zurueck:start, neu:start }; klaviatur();
   const weiter = LEKTIONEN.find(l => !S.fertig[l.id]);
   const lied = s => `<li><button data-s="${s.id}"><span class="tx"><b>${esc(s.title)}</b><small>${esc(s.by)}</small></span>${S.best[s.id] ? `<span class="ok">${S.best[s.id]} % im Takt</span>` : S.fertig[s.id] ? '<span class="ok">Geübt</span>' : ''}<span class="inc">${notenbild(s, { w:200, sp:5, takte:Math.min(s.takte.length - (s.vor ? 1 : 0), s.beats === 3 && !s.vor && !s.eigen ? 3 : s.beats > 4 ? 1 : 2) || 1 })}</span></button></li>`;
-  $('blatt').innerHTML = `<div class="start"><section><h2>Grundlagen</h2><ul class="liste">${LEKTIONEN.map((l, i) => `<li><button data-l="${l.id}"><span class="nr">${i + 1}</span><span class="tx"><b>${l.title}</b><small>${l.kurz}</small></span>${S.fertig[l.id] ? '<span class="ok">Fertig</span>' : l === weiter ? '<span class="weiter">Weiter</span>' : ''}</button></li>`).join('')}</ul><p class="mess" style="margin-top:12px">Version 4 vom 21.12.2026</p></section>
+  $('blatt').innerHTML = `<div class="start"><section><h2>Grundlagen</h2><ul class="liste">${LEKTIONEN.map((l, i) => `<li><button data-l="${l.id}"><span class="nr">${i + 1}</span><span class="tx"><b>${l.title}</b><small>${l.kurz}</small></span>${S.fertig[l.id] ? '<span class="ok">Fertig</span>' : l === weiter ? '<span class="weiter">Weiter</span>' : ''}</button></li>`).join('')}</ul><p class="mess" style="margin-top:12px">Version 5 vom 21.12.2026</p></section>
     <section><div class="lk"><h2>Lieder</h2><button class="knopf" id="neuesLied">Neues Lied</button></div><div class="filter" id="filter">${[['', 'Alle'], ['e', 'Eigene'], ['w', 'Weihnachten'], ['k', 'Christlich']].map(([k, t]) => `<button data-f="${k}" aria-pressed="${(S.filter || '') === k}">${t}</button>`).join('')}</div>${EIGEN.length && (!S.filter || S.filter === 'e') ? `<p class="stufe">Eigene Lieder</p><ul class="liste">${EIGEN.map(l => lied(eigenStueck(l))).join('')}</ul>` : ''}${!EIGEN.length && S.filter === 'e' ? '<p class="leer">Noch kein eigenes Lied. Tippe auf „Neues Lied“ und gib eine Melodie ein oder spiel sie am Klavier vor.</p>' : ''}${[[1, 'Fünf Töne, eine Handlage (nach Lektion 2)'], [2, 'Etwas mehr Umfang'], [3, 'Wandernde Hand (nach Lektion 6)']].map(([n, t]) => { const l = STUECKE.filter(s => s.level === n && (!S.filter || (s.art || '').includes(S.filter))); return l.length ? `<p class="stufe">${t}</p><ul class="liste">${l.map(lied).join('')}</ul>` : ''; }).join('')}</section></div>`;
 }
 $('blatt').addEventListener('click', e => {
@@ -647,7 +687,9 @@ $('blatt').addEventListener('click', e => {
 /* ---------- Spielen ---------- */
 function spieler(p, o) {
   const N = p.noten, bpm0 = S.tempo[o.key] || Math.round((p.bpm || 72) * (o.lied ? .75 : 1));
-  let i = 0, modus = 'warten', fehler = new Set(), t0 = 0, sps = 1, urteil = [], abw = [], zuletzt = -1, fertig = false, gezaehlt = false, los = false;
+  let i = 0, modus = 'warten', fehler = new Set(), t0 = 0, sps = 1, urteil = [], abw = [], zuletzt = -1, fertig = false, los = false, seit = 0, gesprungen = 0;
+  const passt = (m, n) => S.oktave ? m === n.midi : (m - n.midi) % 12 === 0;
+  const F = new Folger(N, passt, () => S.mit && !o.blind);
   const namen = () => o.blind ? false : o.namen || S.namen, box = $('noten'), st = $('status');
   const els = () => box.querySelectorAll('.n'), kl = (k, c, an = true) => box.querySelectorAll(`.n[data-i="${k}"]`).forEach(e => e.classList.toggle(c, an));
   function malen() {
@@ -665,45 +707,50 @@ function spieler(p, o) {
   const sagen = (t, txt, c = '') => { st.className = c; st.innerHTML = (t ? `<span class="t">${t}</span>` : '') + `<span>${txt}</span>`; };
   const wie = n => n.f && S.finger ? `mit Finger ${n.f}${n.links ? ' der linken Hand' : ''}` : '';
   function auftrag() {
-    const n = N[i]; marke(); if (o.blind) { ziel(null); sagen('', 'Welche Taste ist die blaue Note?'); return; }
+    const n = N[i]; det.erwartet = n.midi; seit = jetzt(); $('nach').innerHTML = ''; marke(); if (o.blind) { ziel(null); sagen('', 'Welche Taste ist die blaue Note?'); return; }
     ziel(n.midi, S.finger ? n.f : ''); sagen(n.name, `Spiel ${n.name} ${wie(n)}`);
     if (p.ohne) box.innerHTML = `<div class="gross">${n.name}<small>${i + 1} von ${N.length}</small></div>`;
   }
   function modi() { const m = $('modi'); if (m) m.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === modus)); const tk = $('schlaege'); if (tk) tk.style.visibility = modus === 'takt' ? '' : 'hidden'; }
   function neu(m = 'warten', ab = 0) {
-    ruhe(); modus = m; i = ab; fehler = new Set(); urteil = []; abw = []; fertig = false; zuletzt = -1; ziel(null);
-    els().forEach(e => e.classList.remove('ok', 'bad', 'cur')); modi(); $('nach').innerHTML = ''; box.scrollTop = 0;
+    ruhe(); modus = m; i = ab; fehler = new Set(); urteil = []; abw = []; fertig = false; zuletzt = -1; gesprungen = 0; F.start(ab); det.erwartet = null; ziel(null);
+    els().forEach(e => e.classList.remove('ok', 'bad', 'aus', 'cur')); modi(); $('nach').innerHTML = ''; box.scrollTop = 0;
     if (m === 'warten') return auftrag();
     ton_an(); sps = 60 / +($('tempo') ? $('tempo').value : bpm0);
     if (m === 'hoeren') { t0 = jetzt() + .25 - N[ab].t * sps; const a0 = ac.currentTime + .25; for (const n of N.slice(ab)) klang(n.midi, a0 + (n.t - N[ab].t) * sps, n.d * sps * .92, .9); stumm = jetzt() + (p.lang - N[ab].t) * sps + .6; i = ab - 1; sagen('', 'Hör zu und verfolge die Noten.'); }
     else { const ein = p.beats + p.vor; t0 = jetzt() + .3 + ein * sps; const a0 = ac.currentTime + .3; for (let j = 0; j * p.u < ein + (S.klick ? p.lang : 0) - .01; j++) klick(a0 + j * p.u * sps, !(j % (p.beats / p.u))); i = -1; los = false; det.reset(); }
   }
-  const passt = (m, n) => S.oktave ? m === n.midi : (m - n.midi) % 12 === 0;
-  function treffer(m) {
-    const n = N[i]; blitz(n.midi, 'gut'); urteil[i] = 'ok'; kl(i, 'ok'); i++;
-    if (i >= N.length) return ende(); auftrag();
+  // r = Antwort des Folgers: getroffene und ausgelassene Noten einfärben, dann weiter
+  function weiter(r) {
+    for (const k of r.aus) { urteil[k] = 'aus'; fehler.add(k); gesprungen++; kl(k, 'aus'); }
+    for (const k of r.k) { if (urteil[k] === 'aus') gesprungen--; urteil[k] = 'ok'; kl(k, 'aus', false); kl(k, 'ok'); blitz(N[k].midi, 'gut'); }
+    i = F.i; if (i >= N.length) return ende(); auftrag();
   }
   function daneben(m) { const n = N[i]; fehler.add(i); blitz(m, 'nein'); const okt = (m - n.midi) % 12 === 0; sagen(name(m), okt ? 'Richtiger Name, aber eine andere Oktave.' : o.blind ? `Das war ${name(m)}. Such noch einmal.` : `Das war ${name(m)}. Gesucht ist ${n.name} ${wie(n)}`, 'falsch'); }
   function ende() {
-    fertig = true; ziel(null); marke(); const erst = N.length - fehler.size;
+    fertig = true; det.erwartet = null; $('nach').innerHTML = ''; ziel(null); marke(); const erst = N.length - fehler.size;
     let q; if (modus === 'takt') {
       const tr = urteil.filter(u => u === 'ok').length; q = Math.round(tr / N.length * 100); const m = abw.length ? abw.reduce((a, b) => a + b, 0) / abw.length : 0;
       if (o.lied) S.best[p.id] = Math.max(S.best[p.id] || 0, q);
       sagen('', `${tr} von ${N.length} Tönen im Takt getroffen.` + (tr && Math.abs(m) > .09 ? (m > 0 ? ' Du bist meist etwas spät dran.' : ' Du bist meist etwas zu früh.') : '') + (q < 70 ? ' Stell das Tempo langsamer und versuch es noch einmal.' : ''), q >= 70 ? 'gut' : '');
-    } else sagen('', erst === N.length ? `Geschafft, alle ${N.length} Töne auf Anhieb richtig.` : `Geschafft. ${erst} von ${N.length} Tönen auf Anhieb richtig.`, 'gut');
+    } else sagen('', erst === N.length ? `Geschafft, alle ${N.length} Töne auf Anhieb richtig.` : `Geschafft. ${erst} von ${N.length} Tönen auf Anhieb richtig.` + (gesprungen ? ` ${gesprungen} übersprungen, orange markiert.` : ''), 'gut');
     if (o.lied) S.fertig[p.id] = 1; sichern();
     if (p.ohne) box.innerHTML = '<div class="gross" style="color:var(--gruen)">Richtig</div>';
     o.fertig && o.fertig();
   }
   ansicht.ton = (m, t, finger) => {
     if (fertig || modus === 'hoeren') return;
-    if (modus === 'warten') { gezaehlt = passt(m, N[i]); if (gezaehlt) treffer(m); else if (finger) daneben(m); return; }
+    if (modus === 'warten') { const a = F.ton(m, false); if (a.art === 'treffer') weiter(a); else if (finger) daneben(m); return; }
     const tol = Math.min(.38, .48 * sps); let b = -1, bd = tol;
     N.forEach((n, k) => { if (urteil[k] || !passt(m, n)) return; const d = Math.abs(t - (t0 + n.t * sps)); if (d < bd) { bd = d; b = k; } });
     if (b >= 0) { urteil[b] = 'ok'; kl(b, 'ok'); abw.push(t - (t0 + N[b].t * sps)); blitz(N[b].midi, 'gut'); }
   };
-  ansicht.sicher = m => { if (!fertig && modus === 'warten' && !gezaehlt && !passt(m, N[i])) daneben(m); };
+  ansicht.sicher = m => { if (fertig || modus !== 'warten') return; const a = F.ton(m, true); if (a.art === 'falsch') daneben(m); else if (a.art !== 'nichts') weiter(a); };
   ansicht.takt = t => {
+    if (modus === 'warten' && !fertig && strom && seit && t - seit > 6) { // hängt fest: Ausweg anbieten
+      seit = 0; $('nach').innerHTML = '<button class="klein" id="skip">Ton überspringen</button>'; if (S.mit && !o.blind) sagen(N[i].name, 'Nicht gehört? Spiel einfach den nächsten Ton weiter.');
+      $('skip').onclick = () => { const k = i; F.start(i + 1); weiter({ k:[], aus:[k] }); };
+    }
     if (modus === 'warten' || fertig) return; const b = (t - t0) / sps;
     if (modus === 'takt') {
       const s = Math.floor((b + p.vor) / p.u + 1e-3), z = p.beats / p.u; if (s !== zuletzt) {
@@ -711,6 +758,7 @@ function spieler(p, o) {
         if (b < -.05) { const e = p.vor / p.u + 1; sagen(k + 1, p.vor && b >= -p.vor - .01 ? `Einzähler. Du setzt ${e % 1 ? 'kurz nach' : 'auf'} der ${Math.floor(e)} ein.` : 'Einzähler, gleich geht es los.'); ziel(N[0].midi, S.finger ? N[0].f : ''); }
         else if (!los) { los = true; sagen('', 'Spiel mit der blauen Markierung.'); }
       }
+      { let k = 0; while (k + 1 < N.length && b >= N[k + 1].t - .15) k++; det.erwartet = N[k].midi; }
       N.forEach((n, k) => { if (!urteil[k] && t > t0 + n.t * sps + .55) { urteil[k] = 'bad'; kl(k, 'bad'); } });
     }
     let k = i; while (k + 1 < N.length && b >= N[k + 1].t) k++;
@@ -731,7 +779,7 @@ const schalter = (k, t) => `<label><input type="checkbox" id="o-${k}" data-o="${
 function leiste(p, key, mitModi, bpm) {
   return `<div class="leiste"><div id="status" aria-live="polite"></div><span id="nach" style="display:contents"></span>
     ${mitModi ? `<div class="modi" id="modi"><button data-m="warten">Üben</button><button data-m="hoeren">Anhören</button><button data-m="takt">Im Takt</button></div>
-    <div class="opt" id="opt">${schalter('namen', 'Notennamen')}${schalter('finger', 'Fingersatz')}<label>Tempo <input type="range" id="tempo" min="40" max="120" step="2" value="${bpm}"><span id="tempowert">${bpm}</span></label>${schalter('klick', 'Klick mitlaufen lassen')}<span class="takt" id="schlaege" style="visibility:hidden">${'<i></i>'.repeat(p.beats / (p.u || 1))}</span></div>` : ''}</div>`;
+    <div class="opt" id="opt">${schalter('namen', 'Notennamen')}${schalter('finger', 'Fingersatz')}${schalter('mit', 'Verpasste Töne überspringen')}<label>Tempo <input type="range" id="tempo" min="40" max="120" step="2" value="${bpm}"><span id="tempowert">${bpm}</span></label>${schalter('klick', 'Klick mitlaufen lassen')}<span class="takt" id="schlaege" style="visibility:hidden">${'<i></i>'.repeat(p.beats / (p.u || 1))}</span></div>` : ''}</div>`;
 }
 function liedseite(p) {
   wechsel(p.title, true); ansicht = { zurueck:() => liedseite(p) }; const bpm = S.tempo[p.id] || Math.round(p.bpm * .75 / 2) * 2;
@@ -928,7 +976,7 @@ function mikrofon(zur) {
   const stimm = Math.round(S.stimmung * 100);
   $('blatt').innerHTML = `<div class="mik"><section><h2>So hört dich die App</h2><ul><li>Stell das iPad auf das Notenpult oder direkt neben das Klavier.</li><li>Am E-Piano: Lautsprecher an und Kopfhörer ab, sonst kommt kein Ton an.</li><li>Spiel einzelne Töne ohne Pedal. Akkorde erkennt die App nicht.</li><li>Kommt nichts an, schieb die Empfindlichkeit nach rechts. Reagiert die App auf Geräusche, schieb sie nach links.</li></ul>
     ${strom ? '<button class="knopf" id="los">' + (zur && zur !== start ? 'Weiter üben' : 'Zur Übersicht') + '</button> <button class="knopf leer" id="aus">Ausschalten</button>' : '<button class="knopf" id="an">Mikrofon einschalten</button>'}<p class="warn" id="mf"></p>
-    <div class="regler"><label for="stufe">Empfindlichkeit</label><span>laut</span><input type="range" id="stufe" min="1" max="5" step="1" value="${S.stufe}"><span>sehr leise</span></div>
+    <div class="regler"><label for="stufe">Empfindlichkeit</label><span>laut</span><input type="range" id="stufe" min="1" max="7" step="1" value="${S.stufe}"><span>sehr leise</span><small id="stw"></small></div>
     <div class="opt" style="margin-top:6px">${schalter('oktave', 'Oktave streng prüfen')}</div></section>
     <section class="anzeige"><p id="anw"></p><div class="gross" id="grosston">–</div><div class="balken"><i id="pegelbalken"></i><b id="schwelle" hidden></b></div><p class="mess" id="mess"></p><p id="stimm"></p></section></div>`;
   $('mf').textContent = mikFehler; const anw = () => { $('anw').innerHTML = !strom ? 'Hier siehst du gleich, welcher Ton ankommt.' : phase < 3 ? `Stimmung prüfen: Spiel nacheinander C, E und G. Jetzt <b>${name(sollt[phase])}</b>.` : 'Passt. Spiel ruhig noch ein paar Töne zum Testen.'; if (phase < 3 && strom) ziel(sollt[phase], ''); else ziel(null); };
@@ -937,7 +985,8 @@ function mikrofon(zur) {
   if ($('an')) $('an').onclick = async () => { await mikAn(); mikrofon(zur); };
   if ($('aus')) $('aus').onclick = () => mikAus();
   if ($('los')) $('los').onclick = () => (zur || start)();
-  $('stufe').oninput = e => { S.stufe = det.stufe = +e.target.value; sichern(); };
+  const stw = () => $('stw').textContent = `Stufe ${S.stufe} von 7` + (S.stufe > 5 ? '. Hier kann die App auch auf Geräusche im Raum reagieren.' : ''); stw();
+  $('stufe').oninput = e => { S.stufe = det.stufe = +e.target.value; sichern(); stw(); };
   let mt = 0, still = null;
   ansicht.pegel = t => {
     $('schwelle').hidden = false; $('schwelle').style.left = balken(det.gate) + '%'; if (t < mt) return; mt = t + .2;
