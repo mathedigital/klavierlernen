@@ -51,11 +51,14 @@ main{flex:1;min-height:0;margin:0 max(12px,env(safe-area-inset-right)) 12px max(
 .liste small{font-size:14px;color:var(--dim);display:block;line-height:1.3}
 .liste .nr{font:700 26px/1 var(--titel);width:24px;text-align:center;flex:none}
 .liste .tx{flex:1}
-.liste .ok{color:var(--gruen);font-weight:600;font-size:14px;flex:none}
+.liste .ok{color:var(--gruen);font-weight:600;font-size:14px;flex:none}.liste .dreist{font-size:13px;font-weight:600;color:var(--blau);border:1.5px solid currentColor;border-radius:12px;padding:1px 9px;flex:none}
 .liste .weiter{background:var(--blau);color:var(--aufblau);border-radius:16px;font-size:14px;font-weight:600;padding:5px 13px;flex:none}
 .liste button:has(.inc){padding-block:3px}
 .liste .inc{flex:none;width:200px;height:58px;overflow:hidden;color:var(--ink)}
 .stufe{font-size:14px;color:var(--dim);font-weight:600;margin:14px 0 6px}
+.start h2.kurse{margin-top:30px;margin-bottom:2px}.stufe span{font-weight:500}.stufe .ok{color:var(--gruen);font-weight:600}
+.raten{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}.raten span{font:700 clamp(54px,11vh,100px)/1.15 var(--titel);min-width:1.3em;text-align:center;border-bottom:4px solid var(--linie);color:var(--dim)}.raten .jetzt{border-color:var(--blau);color:var(--blau)}.raten .da{color:var(--gruen);border-color:var(--gruen)}
+.rinfo{text-align:center;color:var(--dim);font-weight:600;margin-top:10px;width:100%}#noten.mitte:has(.raten){flex-direction:column}
 
 .filter{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 2px}
 .filter button{min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--linie);font-weight:600;font-size:16px}
@@ -66,10 +69,16 @@ main{flex:1;min-height:0;margin:0 max(12px,env(safe-area-inset-right)) 12px max(
 .lektion{flex:none;padding:18px clamp(18px,3vw,36px) 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 24px}
 .lektion h2{font-size:30px}
 .lektion p{max-width:66ch;grid-column:1}
-.punkte{display:flex;gap:8px;align-items:center;grid-column:2;grid-row:1}
-.punkte i{width:10px;height:10px;border-radius:50%;border:2px solid var(--dim)}
-.punkte i.da{background:var(--dim)}
-.punkte i.jetzt{background:var(--blau);border-color:var(--blau)}
+.punkte{display:flex;align-items:center;grid-column:2;grid-row:1;margin:-10px -9px -10px 0}
+.punkte button{width:30px;height:44px;display:grid;place-items:center;padding:0}
+.punkte i{width:12px;height:12px;border-radius:50%;border:2px solid var(--dim)}
+.punkte .da i{background:var(--dim)}
+.punkte .jetzt i{background:var(--blau);border-color:var(--blau)}
+/* Wischen zwischen Schritten */
+.wisch,.wisch :not(input){touch-action:pan-y}
+.von-r{animation:rein .24s ease-out}.von-l{animation:rein .24s ease-out;--v:-40px}
+@keyframes rein{from{transform:translateX(var(--v,40px));opacity:.2}}
+.stoss{animation:stoss .28s ease-in-out}@keyframes stoss{30%{transform:translateX(-10px)}70%{transform:translateX(6px)}}
 .hinweis{flex:none;padding:12px clamp(18px,3vw,36px) 0;color:var(--dim)}
 #noten{flex:1;min-height:0;overflow:auto;padding:4px clamp(10px,2vw,28px);position:relative;scroll-behavior:smooth}
 #noten.mitte{display:flex;align-items:center;justify-content:center}
@@ -82,6 +91,8 @@ main{flex:1;min-height:0;margin:0 max(12px,env(safe-area-inset-right)) 12px max(
 .n .kopf_,.n .hals{fill:currentColor;stroke:none}
 .n.cur{color:var(--blau)}.n.cur .sp{fill:var(--blau);fill-opacity:.13}.n.cur text{fill:var(--blau)}
 .n.ok{color:var(--gruen)}.n.bad{color:var(--rot)}.n.aus{color:var(--orange)}
+.n .ak{font:700 15px var(--text);fill:var(--ink)}.n.cur .ak{fill:var(--blau)}.n.weg{opacity:.3;pointer-events:none}
+.bereich{fill:var(--blau);fill-opacity:.08}.tk{fill:transparent}#noten.waehlen .n{pointer-events:none}#noten.waehlen{cursor:pointer}
 
 .leiste{flex:none;border-top:1px solid var(--linie);padding:10px clamp(14px,2.4vw,28px) 12px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
 #status{flex:1 1 260px;min-height:48px;display:flex;align-items:center;gap:14px;font-weight:600;line-height:1.3}
@@ -136,6 +147,8 @@ main{flex:1;min-height:0;margin:0 max(12px,env(safe-area-inset-right)) 12px max(
 .wahl select{min-height:44px;font-size:16px;border:2px solid var(--linie);border-radius:8px;background:var(--blatt);color:var(--ink);padding:0 10px}
 @media(max-width:560px){.lg{min-width:50px}.angaben label{flex:1 1 40%}.angaben label:first-child{flex-basis:100%}}
 
+#neustart{display:inline-flex;align-items:center;gap:7px;flex:none}#abschnitt{flex:none}
+.lstufen{display:flex;flex-wrap:wrap;gap:8px 12px;margin-bottom:8px}.lstufen .modi{border-width:2px}.lstufen .modi button{min-height:40px;padding:0 14px;font-size:15px}#neustart svg{width:19px;height:19px}
 /* Mikrofon */
 .mik{padding:24px clamp(18px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(24px,5vw,64px);align-items:start}
 .mik h2{font-size:34px;margin-bottom:12px}
@@ -193,7 +206,15 @@ const SONGS = [
        D4q2 D4q2 D4q2 D4q2 | D4q2 E4q3 F4h4 | E4q3 E4q3 E4q3 E4q3 | E4q3 F4q4 G4h5 | G4q5 E4q3 E4h3 | F4q4 D4q2 D4h2 | C4q1 E4q3 G4q5 G4q5 | C4w1` },
   { id:'ode', title:'Ode an die Freude', by:'Ludwig van Beethoven, vereinfacht', level:1, beats:4, bpm:84, hint:'Fünf-Finger-Lage. Neu: der punktierte Rhythmus am Ende jeder Zeile (lang, kurz, lang).',
     n:`E4q3 E4q3 F4q4 G4q5 | G4q5 F4q4 E4q3 D4q2 | C4q1 C4q1 D4q2 E4q3 | E4q.3 D4e2 D4h2 | E4q3 E4q3 F4q4 G4q5 | G4q5 F4q4 E4q3 D4q2 | C4q1 C4q1 D4q2 E4q3 | D4q.2 C4e1 C4h1 |
-       D4q2 D4q2 E4q3 C4q1 | D4q2 E4e3 F4e4 E4q3 C4q1 | D4q2 E4e3 F4e4 E4q3 D4q2 | C4q1 D4q2 G4h5 | E4q3 E4q3 F4q4 G4q5 | G4q5 F4q4 E4q3 D4q2 | C4q1 C4q1 D4q2 E4q3 | D4q.2 C4e1 C4h1` },
+       D4q2 D4q2 E4q3 C4q1 | D4q2 E4e3 F4e4 E4q3 C4q1 | D4q2 E4e3 F4e4 E4q3 D4q2 | C4q1 D4q2 G4h5 | E4q3 E4q3 F4q4 G4q5 | G4q5 F4q4 E4q3 D4q2 | C4q1 C4q1 D4q2 E4q3 | D4q.2 C4e1 C4h1`,
+    // drei Schwierigkeitsstufen: 0 leicht, 1 wie oben, 2 mit Basstönen der linken Hand
+    stufen:[
+      { name:'Leicht', bpm:76, hint:'Nur Viertel und Halbe, alles in der Fünf-Finger-Lage. Der Rhythmus ist vereinfacht.',
+        n:`E4q3 E4q3 F4q4 G4q5 | G4q5 F4q4 E4q3 D4q2 | C4q1 C4q1 D4q2 E4q3 | E4h3 D4h2 | E4q3 E4q3 F4q4 G4q5 | G4q5 F4q4 E4q3 D4q2 | C4q1 C4q1 D4q2 E4q3 | D4h2 C4h1 |
+           D4q2 D4q2 E4q3 C4q1 | D4q2 F4q4 E4q3 C4q1 | D4q2 F4q4 E4q3 D4q2 | C4q1 D4q2 G4h5 | E4q3 E4q3 F4q4 G4q5 | G4q5 F4q4 E4q3 D4q2 | C4q1 C4q1 D4q2 E4q3 | D4h2 C4h1` },
+      { name:'Original' },
+      { name:'Mit Begleitung', bpm:72, hint:'Die linke Hand spielt lange Basstöne, nur C mit Finger 5 und G mit Finger 1. Übe sie zuerst allein (Hände: Links), dann beide zusammen.',
+        nl:'C3w5 | G3w1 | C3w5 | C3h5 G3h1 | C3w5 | G3w1 | C3w5 | G3h1 C3h5 | G3h1 C3h5 | G3h1 C3h5 | G3w1 | C3h5 G3h1 | C3w5 | G3w1 | C3w5 | G3h1 C3h5' } ] },
   { id:'jingle', art:'w', title:'Jingle Bells', by:'James Lord Pierpont, Refrain', level:1, beats:4, bpm:92, hint:'Fünf-Finger-Lage. Viele gleiche Töne: Taste jedes Mal ganz loslassen, dann neu anschlagen.',
     n:`E4q3 E4q3 E4h3 | E4q3 E4q3 E4h3 | E4q3 G4q5 C4q.1 D4e2 | E4w3 | F4q4 F4q4 F4q.4 F4e4 | F4q4 E4q3 E4q3 E4e3 E4e3 | E4q3 D4q2 D4q2 E4q3 | D4h2 G4h5 |
        E4q3 E4q3 E4h3 | E4q3 E4q3 E4h3 | E4q3 G4q5 C4q.1 D4e2 | E4w3 | F4q4 F4q4 F4q.4 F4e4 | F4q4 E4q3 E4q3 E4e3 E4e3 | G4q5 G4q5 F4q4 D4q2 | C4w1` },
@@ -393,11 +414,12 @@ function inTakte(l) {
 /* Folgt dem Spieler durch die Noten. Wartet auf den nächsten Ton, springt aber mit,
    wenn ein Ton ausgelassen oder nicht gehört wurde und es hörbar weitergeht. */
 class Folger {
-  constructor(noten, passt, springen) { this.N = noten; this.p = passt; this.springen = springen; this.start(0); }
+  // voraus: wie passt, aber für die folgenden Noten (z. B. zählt dort schon ein einzelner Akkordton)
+  constructor(noten, passt, springen, voraus) { this.N = noten; this.p = passt; this.q = voraus || passt; this.springen = springen; this.start(0); }
   start(i) { this.i = i; this.vor = null; this.sprung = null; this.gezaehlt = false; }
   // sicher = Ton ist schon stabil erkannt. Rückgabe: art + Nummern der getroffenen (k) und ausgelassenen (aus) Noten
   ton(m, sicher) {
-    const { N, i, p } = this; if (i >= N.length) return { art:'nichts' };
+    const { N, i, p, q } = this; if (i >= N.length) return { art:'nichts' };
     if (sicher && this.gezaehlt) return { art:'nichts' };
     if (!sicher) this.gezaehlt = false;
     if (p(m, N[i])) { this.i++; return this.ok({ art:'treffer', k:[i], aus:[] }); }
@@ -405,9 +427,9 @@ class Folger {
     if (this.springen()) {
       // gleich nach einem Sprung doch noch den ausgelassenen Ton gespielt: zurück
       if (this.sprung !== null && p(m, N[this.sprung])) { const k = this.sprung; this.i = k + 1; return this.ok({ art:'zurueck', k:[k], aus:[] }); }
-      if (i + 1 < N.length && p(m, N[i + 1])) { this.i = i + 2; const r = this.ok({ art:'sprung', k:[i + 1], aus:[i] }); this.sprung = i; return r; }
+      if (i + 1 < N.length && q(m, N[i + 1])) { this.i = i + 2; const r = this.ok({ art:'sprung', k:[i + 1], aus:[i] }); this.sprung = i; return r; }
       // mehrere Töne verpasst: erst springen, wenn zwei Töne hintereinander passen
-      if (this.vor !== null) for (let k = 3; k <= 5 && i + k < N.length; k++) if (p(this.vor, N[i + k - 1]) && p(m, N[i + k])) {
+      if (this.vor !== null) for (let k = 3; k <= 5 && i + k < N.length; k++) if (q(this.vor, N[i + k - 1]) && q(m, N[i + k])) {
         this.i = i + k + 1; const aus = []; for (let j = i; j < i + k - 1; j++) aus.push(j); return this.ok({ art:'sprung', k:[i + k - 1, i + k], aus });
       }
     }
@@ -415,6 +437,41 @@ class Folger {
   }
   ok(r) { this.vor = null; this.sprung = null; this.gezaehlt = true; return r; }
 }
+
+/* Akkorderkennung über das Spektrum (AnalyserNode mit fftSize 16384, Werte in dB).
+   Ein Ton gilt als vorhanden, wenn genau an seiner Stelle eine Spitze deutlich aus dem Grundrauschen ragt
+   und ein Oberton (2. oder 3.) mitklingt. Die Spitze muss mittig liegen: ein Halbton daneben zählt nicht. */
+const AKK = {
+  prom(spec, bw, midi) {
+    const f0 = 440 * 2 ** ((midi - 69) / 12), r = [];
+    for (let h = 1; h <= 3; h++) {
+      const k = f0 * h / bw, halb = k * .029, w = Math.max(1, k * .012), R = Math.max(14, Math.round(k * .1));
+      if (k + R >= spec.length || k - R < 1) { r.push(-99); continue; }
+      let pk = -1e9, wo = 0; for (let i = Math.floor(k - halb); i <= Math.ceil(k + halb); i++) if (spec[i] > pk) { pk = spec[i]; wo = i; }
+      if (Math.abs(wo - k) > w + .5) { r.push(-50); continue; } // stärkste Stelle liegt neben dem Ton
+      // Grundrauschen links und rechts getrennt schätzen und das höhere nehmen: Raumrauschen fällt zu hohen Tönen hin ab
+      const seite = (a, b) => { const u = []; for (let i = a; i <= b; i++) u.push(spec[i]); u.sort((x, y) => x - y); return u[Math.floor(u.length * .4)]; };
+      r.push(pk - Math.max(seite(Math.round(k - R), Math.floor(k - halb - 2)), seite(Math.ceil(k + halb + 2), Math.round(k + R))));
+    }
+    return r;
+  },
+  // Pegel genau am Grundton in dB
+  spitze(spec, bw, midi) { const k = 440 * 2 ** ((midi - 69) / 12) / bw, w = Math.max(1, k * .012); let pk = -1e9; for (let i = Math.floor(k - w); i <= Math.ceil(k + w); i++) if (spec[i] > pk) pk = spec[i]; return pk; },
+  // alle Töne da? T = nötiger Abstand in dB. Nur die notierte Lage zählt: eine Oktave höher würden die Obertöne
+  // fast jedes Akkords vortäuschen. Eine Oktave tiefer gespielt klappt trotzdem, weil dann die 2. Obertöne passen.
+  da(spec, bw, midis, T, cent = 0) {
+    return midis.every(m => { const [a, b, c] = AKK.prom(spec, bw, m + cent); return a >= T && Math.max(b, c) >= T - 6; });
+  },
+  // Name eines Dreiklangs in jeder Lage: C, F, Am …
+  name(midis) {
+    const pcs = [...new Set(midis.map(m => ((m % 12) + 12) % 12))];
+    for (const r of pcs) { const iv = pcs.map(p => (p - r + 12) % 12).sort((a, b) => a - b).join(), n = ['C','Cis','D','Es','E','F','Fis','G','As','A','B','H'][r];
+      if (iv === '0,4,7') return n; if (iv === '0,3,7') return n + 'm'; if (iv === '0,4,7,10') return n + '7'; }
+    return '';
+  },
+  // C → C-Dur, Am → a-Moll
+  lang: sym => /m$/.test(sym) ? sym[0].toLowerCase() + sym.slice(1, -1) + '-Moll' : /7$/.test(sym) ? sym : sym + '-Dur'
+};
 
 </script>
 <script>
@@ -450,6 +507,115 @@ const LEKTIONEN = [
     { h:'Frage und Antwort', p:'Rechts fragt, links antwortet. Schau immer schon einen Takt voraus, damit die andere Hand bereit ist.', clef:'gf', n:'E4q3 E4q3 G4h5 | E3qL3 E3qL3 G3hL1 | F4q4 E4q3 D4h2 | C3wL5', bpm:60, modi:1 } ] },
 ];
 
+/* ---------- Kurse ---------- */
+const KURSE = [
+  { id:'ton', title:'Tonleitern', kurz:'Kreuz und b, Dur und Moll, beide Hände', lektionen:[
+    { id:'t1', title:'Kreuz und b', kurz:'Die schwarzen Tasten haben zwei Namen', schritte:[
+      { h:'Eine Taste weiter', p:'Ein Kreuz (♯) hebt einen Ton auf die nächste Taste rechts davon, meist eine schwarze: aus F wird Fis. Ein b (♭) senkt nach links: aus H wird B, aus E wird Es.', namen:1, n:'F4q1 F#4q2 G4h3 | B4q5 Bb4q4 A4h3' },
+      { h:'Vorzeichen lesen', p:'Jetzt ohne Buchstaben. Achte auf das Zeichen vor der Note. Ein Vorzeichen gilt bis zum Taktstrich.', blind:1, zufall:['F#4 2','C#4 1','Bb4 4','Eb4 2','G#4 3','D4 2','A4 3'] } ] },
+    { id:'t2', title:'G-Dur', kurz:'Ein Kreuz: Fis statt F', schritte:[
+      { h:'Aufwärts mit Fis', p:'Das Kreuz am Anfang der Zeile gilt für jedes F: Du spielst immer Fis. Der Daumen taucht wie bei C-Dur nach Finger 3 unter.', tonart:1, n:'G4q1 A4q2 B4q3 C5q1 | D5q2 E5q3 F#5q4 G5q5' },
+      { h:'Abwärts', p:'Auf dem Rückweg greift Finger 3 über den Daumen zum H.', tonart:1, n:'G5q5 F#5q4 E5q3 D5q2 | C5q1 B4q3 A4q2 G4q1' },
+      { h:'Hin und zurück', p:'Gleichmäßig wie ein Uhrwerk. Wenn es sicher klappt, probier es im Takt.', tonart:1, n:'G4q1 A4q2 B4q3 C5q1 | D5q2 E5q3 F#5q4 G5q5 | F#5q4 E5q3 D5q2 C5q1 | B4q3 A4q2 G4h1', bpm:60, modi:1 } ] },
+    { id:'t3', title:'F-Dur', kurz:'Ein b: B statt H, anderer Fingersatz', schritte:[
+      { h:'Daumen nach dem B', p:'In F-Dur spielst du B statt H. Weil das B eine schwarze Taste ist, kommt der Daumen erst danach: 1 2 3 4, dann wieder 1 2 3 4.', tonart:-1, n:'F4q1 G4q2 A4q3 Bb4q4 | C5q1 D5q2 E5q3 F5q4' },
+      { h:'Abwärts', p:'Nach dem C greift Finger 4 über den Daumen auf das B.', tonart:-1, n:'F5q4 E5q3 D5q2 C5q1 | Bb4q4 A4q3 G4q2 F4q1' },
+      { h:'Hin und zurück', p:'Achte auf den Wechsel zwischen Daumen und Finger 4.', tonart:-1, n:'F4q1 G4q2 A4q3 Bb4q4 | C5q1 D5q2 E5q3 F5q4 | E5q3 D5q2 C5q1 Bb4q4 | A4q3 G4q2 F4h1', bpm:60, modi:1 } ] },
+    { id:'t4', title:'a-Moll', kurz:'Weiße Tasten, aber ein dunklerer Klang', schritte:[
+      { h:'Von A bis A', p:'a-Moll nutzt dieselben Tasten wie C-Dur, beginnt aber auf dem A. Hör dir den Unterschied an: Es klingt ernster.', n:'A4q1 B4q2 C5q3 D5q1 | E5q2 F5q3 G5q4 A5q5', modi:1, bpm:60 },
+      { h:'Mit Gis', p:'Oft wird der vorletzte Ton erhöht. Dieses Gis zieht stark zum A, so klingt Moll in vielen Liedern.', n:'A4q1 B4q2 C5q3 D5q1 | E5q2 F5q3 G#5q4 A5q5' },
+      { h:'Hin und zurück', p:'Natürliches a-Moll, aufwärts und abwärts.', n:'A4q1 B4q2 C5q3 D5q1 | E5q2 F5q3 G5q4 A5q5 | G5q4 F5q3 E5q2 D5q1 | C5q3 B4q2 A4h1', bpm:60, modi:1 } ] },
+    { id:'t5', title:'C-Dur links', kurz:'Die linke Hand: Finger 3 kreuzt über', schritte:[
+      { h:'Aufwärts links', p:'Links beginnt der kleine Finger auf dem C. Nach dem Daumen auf G kreuzt Finger 3 über ihn hinweg zum A.', clef:'f', n:'C3q5 D3q4 E3q3 F3q2 | G3q1 A3q3 B3q2 C4q1' },
+      { h:'Abwärts links', p:'Zurück taucht der Daumen nach dem A unter die Hand zum G.', clef:'f', n:'C4q1 B3q2 A3q3 G3q1 | F3q2 E3q3 D3q4 C3q5' },
+      { h:'Hin und zurück', p:'Langsam und gleichmäßig.', clef:'f', n:'C3q5 D3q4 E3q3 F3q2 | G3q1 A3q3 B3q2 C4q1 | B3q2 A3q3 G3q1 F3q2 | E3q3 D3q4 C3h5', bpm:56, modi:1 } ] },
+    { id:'t6', title:'Beide Hände zusammen', kurz:'Gleichzeitig spielen, eine Oktave auseinander', schritte:[
+      { h:'Spiegelbild', p:'Beide Hände liegen in der Fünf-Finger-Lage. Sie spielen dieselben Töne, eine Oktave auseinander. Die Finger sind gespiegelt: rechts 1, links 5.', n:'C4q1 D4q2 E4q3 F4q4 | G4q5 F4q4 E4q3 D4q2 | C4w1', nl:'C3q5 D3q4 E3q3 F3q2 | G3q1 F3q2 E3q3 D3q4 | C3w5' },
+      { h:'Die ganze Tonleiter', p:'Jetzt mit Unter- und Übersetzen: Rechts taucht der Daumen nach dem E unter, links kreuzt Finger 3 nach dem G. Das passiert nicht gleichzeitig, deshalb ganz langsam.', n:'C4q1 D4q2 E4q3 F4q1 | G4q2 A4q3 B4q4 C5q5', nl:'C3q5 D3q4 E3q3 F3q2 | G3q1 A3q3 B3q2 C4q1', bpm:48, modi:1 } ] } ] },
+  { id:'akk', title:'Akkorde', kurz:'Drei Töne auf einmal, Dur, Moll, Begleitung', lektionen:[
+    { id:'a1', title:'Der C-Dur-Akkord', kurz:'C, E und G zusammen', schritte:[
+      { h:'Jede zweite Taste', p:'Ein Akkord baut sich aus jeder zweiten weißen Taste: C, E, G. Spiel ihn erst einzeln, mit Finger 1, 3 und 5.', namen:1, n:'C4q1 E4q3 G4q5 E4q3 | C4q1 E4q3 G4h5' },
+      { h:'Alle drei zugleich', p:'Drück die drei Tasten gleichzeitig und gleich stark. Erkennt das Mikrofon den Akkord nicht, spiel die Töne kurz nacheinander. Auch das Antippen auf dem Bildschirm zählt.', n:'(C4E4G4)h135 (C4E4G4)h135 | (C4E4G4)w135' },
+      { h:'Gebrochen und gemeinsam', p:'Erst einzeln, dann zusammen. So hörst du, dass es derselbe Klang ist.', n:'C4q1 E4q3 G4h5 | (C4E4G4)w135 | G4q5 E4q3 C4h1 | (C4E4G4)w135', bpm:60, modi:1 } ] },
+    { id:'a2', title:'F-Dur und G-Dur', kurz:'Dieselbe Griffform, andere Stelle', schritte:[
+      { h:'F-Dur', p:'Dieselbe Form, nur auf dem F: F, A und C.', namen:1, n:'F4q1 A4q3 C5h5 | (F4A4C5)w135' },
+      { h:'G-Dur', p:'Und auf dem G: G, H und D.', namen:1, n:'G4q1 B4q3 D5h5 | (G4B4D5)w135' },
+      { h:'Drei Akkorde', p:'Die Hand behält ihre Form und wandert als Ganzes. Löse sie zwischen den Akkorden leicht von den Tasten.', n:'(C4E4G4)w135 | (F4A4C5)w135 | (G4B4D5)w135 | (C4E4G4)w135', bpm:56, modi:1 } ] },
+    { id:'a3', title:'Akkorde wechseln', kurz:'Die Kadenz ohne große Sprünge', schritte:[
+      { h:'Von C nach F', p:'Der Daumen bleibt auf dem C. Nur Finger 3 und 5 rücken eine Taste weiter auf F und A. Das ist F-Dur in einer anderen Reihenfolge.', namen:1, n:'(C4E4G4)h135 (C4F4A4)h135 | (C4E4G4)h135 (C4F4A4)h135 | (C4E4G4)w135' },
+      { h:'Von C nach G', p:'Jetzt bleibt der kleine Finger auf dem G. Der Daumen rutscht auf das H, Finger 2 auf das D.', namen:1, n:'(C4E4G4)h135 (B3D4G4)h125 | (C4E4G4)h135 (B3D4G4)h125 | (C4E4G4)w135' },
+      { h:'Die Kadenz', p:'C, F, G, C: Mit diesen drei Akkorden lassen sich viele Lieder begleiten.', n:'(C4E4G4)w135 | (C4F4A4)w135 | (B3D4G4)w125 | (C4E4G4)w135', bpm:60, modi:1 } ] },
+    { id:'a4', title:'Moll-Akkorde', kurz:'Der mittlere Ton eine Taste tiefer', schritte:[
+      { h:'Dur und Moll vergleichen', p:'Bei Moll liegt der mittlere Ton eine Taste tiefer. Hör dir zuerst an, wie sich A-Dur und a-Moll, D-Dur und d-Moll unterscheiden.', n:'(A4C#5E5)w135 | (A4C5E5)w135 | (D4F#4A4)w135 | (D4F4A4)w135', bpm:60, modi:1 },
+      { h:'Drei Moll-Akkorde', p:'a-Moll, d-Moll und e-Moll kommen ganz ohne schwarze Tasten aus.', namen:1, n:'(A4C5E5)w135 | (D4F4A4)w135 | (E4G4B4)w135 | (A4C5E5)w135', bpm:60, modi:1 } ] },
+    { id:'a5', title:'Begleiten mit links', kurz:'Akkorde links, Melodie rechts', schritte:[
+      { h:'Die Kadenz links', p:'Links greifst du die Akkorde mit 5, 3 und 1. Bei C, F und A nimmst du Finger 2 statt 3.', clef:'f', n:'(C3E3G3)w531 | (C3F3A3)w521 | (B2D3G3)w531 | (C3E3G3)w531', bpm:56, modi:1 },
+      { h:'Bass und Melodie', p:'Links ein langer Basston, rechts die Melodie. Beide Hände setzen am Taktanfang zusammen ein.', n:'E4q3 D4q2 C4h1 | D4q2 E4q3 F4q4 D4q2 | E4q3 D4q2 C4q1 D4q2 | C4w1', nl:'C3w5 | G3w1 | C3w5 | C3w5', bpm:56, modi:1 } ] } ] },
+  { id:'hoer', title:'Nachspielen', kurz:'Hören, merken, finden', lektionen:[
+    { id:'g1', title:'Hören und nachspielen', kurz:'Töne von C bis G', schritte:[
+      { h:'Ein Ton', p:'Du hörst zuerst das C zum Vergleich, danach einen anderen Ton. Finde ihn auf der Klaviatur. Ist er höher oder tiefer als das C?', hoer:['C4 1','D4 2','E4 3','F4 4','G4 5'], laenge:1, runden:6 },
+      { h:'Zwei Töne', p:'Jetzt zwei Töne hintereinander. Sing sie leise mit, das hilft beim Merken.', hoer:['C4 1','D4 2','E4 3','F4 4','G4 5'], laenge:2, runden:5 },
+      { h:'Kleine Melodien', p:'Drei Töne. Spiel sie nach, wie du sie gehört hast.', hoer:['C4 1','D4 2','E4 3','F4 4','G4 5'], laenge:3, runden:5 } ] },
+    { id:'g2', title:'Größere Sprünge', kurz:'Töne von C bis zum hohen C', schritte:[
+      { h:'Zwei Töne', p:'Jetzt über eine ganze Oktave. Der Abstand kann größer sein.', hoer:['C4','D4','E4','F4','G4','A4','B4','C5'], laenge:2, runden:5 },
+      { h:'Drei Töne', p:'Drei Töne aus der ganzen Oktave.', hoer:['C4','D4','E4','F4','G4','A4','B4','C5'], laenge:3, runden:5 } ] } ] },
+  { id:'blitz', title:'Notenblitz', kurz:'Noten schnell lesen, mit Bestzeit', lektionen:[
+    { id:'b1', title:'Violinschlüssel', kurz:'Zwölf Noten auf Zeit', schritte:[
+      { h:'C bis G', p:'Zwölf Noten ohne Buchstaben. Die Uhr läuft, Fehler kosten keine Zeit, aber zählen mit. Schaffst du eine neue Bestzeit?', blitz:['C4','D4','E4','F4','G4'] },
+      { h:'C bis C', p:'Eine ganze Oktave.', blitz:['C4','D4','E4','F4','G4','A4','B4','C5'] },
+      { h:'Bis zum hohen G', p:'Jetzt auch oberhalb der Linien.', blitz:['E4','F4','G4','A4','B4','C5','D5','E5','F5','G5'] } ] },
+    { id:'b2', title:'Bassschlüssel', kurz:'Die linke Seite der Klaviatur', schritte:[
+      { h:'C bis G', p:'Zwölf Noten im Bassschlüssel. Denk an die F-Linie zwischen den beiden Punkten.', clef:'f', blitz:['C3','D3','E3','F3','G3'] },
+      { h:'G bis C', p:'Eine Oktave tiefer und höher als die Fünf-Finger-Lage.', clef:'f', blitz:['G2','A2','B2','C3','D3','E3','F3','G3','A3','B3','C4'] } ] },
+    { id:'b3', title:'Mit Vorzeichen', kurz:'Kreuz und b auf Zeit', schritte:[
+      { h:'Schwarze Tasten', p:'Zwölf Noten mit und ohne Vorzeichen. Ein Vorzeichen gilt bis zum Taktstrich.', blitz:['C4','C#4','D4','Eb4','E4','F4','F#4','G4','G#4','A4','Bb4','B4'] } ] } ] },
+  { id:'warm', title:'Aufwärmen', kurz:'Kurze Fingerübungen vor dem Spielen', lektionen:[
+    { id:'w1', title:'Fünf-Finger-Muster', kurz:'Lockere, gleichmäßige Finger', schritte:[
+      { h:'Rauf und runter', p:'Ganz gleichmäßig und locker aus dem Handgelenk. Tipp: Mit „Abschnitt wiederholen“ und dem Schalter „Nach fehlerfreier Runde schneller“ wird es von Runde zu Runde etwas zügiger.', n:'C4q1 D4q2 E4q3 F4q4 | G4q5 F4q4 E4q3 D4q2 | C4q1 E4q3 D4q2 F4q4 | E4q3 G4q5 C4h1', bpm:60, modi:1 },
+      { h:'In D-Dur-Lage', p:'Dieselbe Übung, eine Taste weiter rechts. Finger 3 liegt jetzt auf dem Fis.', n:'D4q1 E4q2 F#4q3 G4q4 | A4q5 G4q4 F#4q3 E4q2 | D4w1', bpm:60, modi:1 },
+      { h:'Gegenbewegung', p:'Beide Daumen beginnen: rechts auf C, links auf G. Die Hände laufen auseinander und wieder zusammen, mit gleichen Fingernummern.', n:'C4q1 D4q2 E4q3 F4q4 | G4q5 F4q4 E4q3 D4q2 | C4w1', nl:'G3q1 F3q2 E3q3 D3q4 | C3q5 D3q4 E3q3 F3q2 | G3w1', bpm:52, modi:1 } ] },
+    { id:'w2', title:'Akkord-Aufwärmen', kurz:'Die Hand öffnen und schließen', schritte:[
+      { h:'Gebrochen durch die Kadenz', p:'Jeder Akkord einmal einzeln und einmal zusammen. Lass das Handgelenk locker.', n:'C4q1 E4q3 G4q5 Rq | (C4E4G4)w135 | C4q1 F4q3 A4q5 Rq | (C4F4A4)w135 | B3q1 D4q2 G4q5 Rq | (B3D4G4)w125 | C4q1 E4q3 G4q5 Rq | (C4E4G4)w135', bpm:60, modi:1 } ] } ] },
+];
+const ALLE = [...LEKTIONEN, ...KURSE.flatMap(k => k.lektionen)];
+
+/* Nachspielen: die App spielt vor, du spielst nach */
+function nachspielen(l, k, s, fertig) {
+  const pool = stueck({ n:s.hoer.map(x => { const [a, f] = x.split(' '); return a + 'q' + (f || ''); }).join(' ') }).noten;
+  const box = $('noten'), st = $('status'); let runde = 0, mot = [], pos = 0, bis = 0, gut = 0;
+  const sagen = (t, txt, c = '') => { st.className = c; st.innerHTML = (t ? `<span class="t">${t}</span>` : '') + `<span>${txt}</span>`; };
+  const eins = (m, x) => S.oktave ? m === x : (m - x) % 12 === 0;
+  klaviatur(Math.min(...pool.map(n => n.midi)), Math.max(...pool.map(n => n.midi)));
+  const zeige = () => { box.className = 'mitte'; box.innerHTML = `<div class="raten">${mot.map((n, j) => `<span class="${j < pos ? 'da' : j === pos ? 'jetzt' : ''}">${j < pos ? n.name : '?'}</span>`).join('')}</div><p class="rinfo">Runde ${runde + 1} von ${s.runden}</p>`; };
+  function vorspielen() {
+    ton_an(); ruhe(); let w = ac.currentTime + .25;
+    if (s.laenge === 1) { klang(60, w, .7, .9); w += 1.2; }
+    for (const n of mot) { klang(n.midi, w, .6, .9); w += .72; }
+    bis = jetzt() + (w - ac.currentTime); sagen('', s.laenge === 1 ? 'Erst das C, dann der gesuchte Ton …' : 'Hör gut zu …');
+    setTimeout(() => { if (ansicht.ton === hoeren) sagen('', s.laenge === 1 ? 'Welcher Ton war das? Spiel ihn nach.' : `Spiel die ${s.laenge} Töne nach.`); }, Math.max(0, (bis - jetzt()) * 1000));
+  }
+  function neueRunde() {
+    pos = 0; mot = []; while (mot.length < s.laenge) { const n = pool[Math.floor(Math.random() * pool.length)]; if (mot.length ? n !== mot[mot.length - 1] : !(s.laenge === 1 && n.midi === 60 && pool.length > 2)) mot.push(n); }
+    zeige(); vorspielen();
+  }
+  function hoeren(m, t) {
+    if (runde >= s.runden || jetzt() < bis - .05 || pos >= mot.length) return;
+    const n = mot[pos];
+    if (eins(m, n.midi)) { blitz(m, 'gut'); pos++; zeige();
+      if (pos >= mot.length) { if (!mot.fehl) gut++; runde++; sagen('', runde >= s.runden ? `Geschafft. ${gut} von ${s.runden} Runden auf Anhieb richtig.` : 'Richtig!', 'gut');
+        if (runde >= s.runden) { box.innerHTML = `<div class="raten">${mot.map(n => `<span class="da">${n.name}</span>`).join('')}</div><p class="rinfo">Alle ${s.runden} Runden geschafft</p>`; $('nach').innerHTML = ''; return fertig(); }
+        bis = jetzt() + 1.1; setTimeout(neueRunde, 1100); }
+    } else { blitz(m, 'nein'); mot.fehl = 1; sagen(name(m), pos ? `Das war ${name(m)}. Die ersten ${pos} stimmen. Hör noch einmal hin.` : `Das war ${name(m)}. ${n.midi > m ? 'Der gesuchte Ton ist höher.' : 'Der gesuchte Ton ist tiefer.'}`, 'falsch'); }
+  }
+  ansicht.ton = hoeren;
+  $('nach').innerHTML = '<button class="klein" id="nochmal">Noch einmal hören</button> <button class="klein" id="loesung">Lösung zeigen</button>';
+  $('nochmal').onclick = () => { if (runde < s.runden) vorspielen(); };
+  $('loesung').onclick = () => { if (runde >= s.runden) return; mot.fehl = 1; box.querySelectorAll('.raten span').forEach((e, j) => { e.textContent = mot[j].name; }); ziel(mot[pos].midi, mot[pos].f); };
+  const ns = $('neustart'); if (ns) ns.onclick = () => lektion(l, k);
+  ansicht.groesse = () => { klaviatur(Math.min(...pool.map(n => n.midi)), Math.max(...pool.map(n => n.midi))); };
+  neueRunde();
+}
+
 /* ---------- Speicher ---------- */
 const S = { fertig:{}, best:{}, namen:true, finger:true, oktave:false, klick:false, tempo:{}, stimmung:0, stufe:5, mit:true };
 try { Object.assign(S, JSON.parse(localStorage.getItem('klavier1') || '{}')); } catch (e) {}
@@ -465,39 +631,90 @@ const DAUER = { w:4, h:2, q:1, e:.5, s:.25 };
 // Tonart: 1 = ein Kreuz, -1 = ein b usw. Liefert die Buchstaben mit Vorzeichen in Schreibreihenfolge
 const vorzeichen = k => k > 0 ? [...'FCGDA'].slice(0, k) : k < 0 ? [...'BEADG'].slice(0, -k) : [];
 function deutsch(b, a) { if (b === 'B') return a === 'b' ? 'B' : a === '#' ? 'His' : 'H'; return a === '#' ? b + 'is' : a === 'b' ? (b === 'E' || b === 'A' ? b + 's' : b + 'es') : b; }
+// Ein Stück lesen. n = rechte Hand (oder einzige Stimme), nl = linke Hand als zweite Stimme (Takte mit | getrennt).
+// Ton: C4q1 = C, 4. Oktave, Viertel, Finger 1; L = linke Hand; ~ = an den vorigen Ton gebunden; R = Pause.
+// Akkord: (C4E4G4)q135 = drei Töne zugleich, Finger von unten nach oben.
+const TOKEN = /^([A-G])([#b]?)(\d)([whqes])(\.?)(L?)(\d?)(~?)$/, AKKORD = /^\(((?:[A-G][#b]?\d)+)\)([whqes])(\.?)(L?)(\d*)$/;
 function stueck(s) {
-  const takte = [], vz = vorzeichen(s.tonart || 0), za = s.tonart > 0 ? '#' : 'b'; let t = 0, i = 0, vorher = null, z = 0;
-  s.n.split('|').forEach((tk, b) => { const stand = {}; takte.push(tk.trim().split(/\s+/).map(x => {
-    const q = s.qs ? s.qs[z++] : undefined;
-    if (x[0] === 'R') { const d = DAUER[x[1]], o = { pause:true, art:x[1], d, t, q }; t += d; return o; }
-    const m = /^([A-G])([#b]?)(\d)([whqes])(\.?)(L?)(\d?)(~?)$/.exec(x), dn = 'CDEFGAB'.indexOf(m[1]);
-    const d = DAUER[m[4]] * (m[5] ? 1.5 : 1);
-    if (m[8]) { vorher.d += d; const o = { ...vorher, art:m[4], punkt:!!m[5], t, f:'', vz:'', bogen:true, q }; t += d; return o; }
-    const h = +m[3] * 7 + dn, ist = h in stand ? stand[h] : vz.includes(m[1]) ? za : ''; stand[h] = m[2];
-    const o = { i:i++, midi:12 * (+m[3] + 1) + [0,2,4,5,7,9,11][dn] + (m[2] === '#' ? 1 : m[2] ? -1 : 0), dn:h, name:deutsch(m[1], m[2]), vz:ist === m[2] ? '' : m[2] || 'n', art:m[4], punkt:!!m[5], d, t, takt:b, links:!!m[6] || s.clef === 'f', f:m[7], q };
-    t += d; return vorher = o;
-  })); });
-  const beats = s.beats || 4, eins = takte[0].reduce((a, n) => a + DAUER[n.art] * (n.punkt ? 1.5 : 1), 0);
-  return { ...s, clef:s.clef || 'g', beats, sig:s.sig || [beats, 4], u:s.u || 1, tonart:s.tonart || 0, vor:s.vor !== undefined ? s.vor : eins < beats ? beats - eins : 0, takte, noten:takte.flat().filter(n => !n.pause && !n.bogen), lang:t }; // vor = Schläge, die vor dem Auftakt fehlen
+  const takte = [], vz = vorzeichen(s.tonart || 0), za = s.tonart > 0 ? '#' : 'b', zwei = !!s.nl; let z = 0, eins = 0;
+  [s.n, s.nl].forEach((txt, sv) => { if (!txt) return; let t = 0, vorher = null;
+    txt.split('|').forEach((tk, b) => { const stand = {}, liste = takte[b] || (takte[b] = []);
+      const ton = (bu, ak, ok) => { const dn = 'CDEFGAB'.indexOf(bu), h = +ok * 7 + dn, ist = h in stand ? stand[h] : vz.includes(bu) ? za : ''; stand[h] = ak;
+        return { midi:12 * (+ok + 1) + [0,2,4,5,7,9,11][dn] + (ak === '#' ? 1 : ak ? -1 : 0), dn:h, name:deutsch(bu, ak), vz:ist === ak ? '' : ak || 'n' }; };
+      tk.trim().split(/\s+/).forEach(x => {
+        const q = s.qs && !sv ? s.qs[z++] : undefined, links = sv === 1 || s.clef === 'f';
+        if (x[0] === 'R') { const d = DAUER[x[1]] * (x[2] === '.' ? 1.5 : 1); liste.push({ pause:true, art:x[1], punkt:x[2] === '.', d, t, takt:b, links, stimme:sv, q }); t += d; return; }
+        const a = AKKORD.exec(x);
+        if (a) { const d = DAUER[a[2]] * (a[3] ? 1.5 : 1), tn = [...a[1].matchAll(/([A-G])([#b]?)(\d)/g)].map((m, j) => ({ ...ton(m[1], m[2], m[3]), f:a[5][j] || '' })).sort((u, v) => u.dn - v.dn);
+          const o = { akk:true, ton:tn, midi:tn[0].midi, dn:tn[0].dn, art:a[2], punkt:!!a[3], d, t, takt:b, links:links || !!a[4], stimme:sv, f:'', vz:'', q }; liste.push(o); vorher = null; t += d; return; }
+        const m = TOKEN.exec(x), d = DAUER[m[4]] * (m[5] ? 1.5 : 1);
+        if (m[8]) { vorher.d += d; liste.push({ ...vorher, art:m[4], punkt:!!m[5], t, takt:b, f:'', vz:'', bogen:true, von:vorher, q }); t += d; return; }
+        const o = { ...ton(m[1], m[2], m[3]), art:m[4], punkt:!!m[5], d, t, takt:b, links:links || !!m[6], stimme:sv, f:m[7], q };
+        liste.push(vorher = o); t += d;
+      });
+      if (!b && !sv) eins = t;
+    });
+  });
+  takte.forEach(b => b.sort((u, v) => u.t - v.t || u.stimme - v.stimme));
+  const beats = s.beats || 4, lang = Math.max(...takte.flat().map(n => n.t + DAUER[n.art] * (n.punkt ? 1.5 : 1)));
+  const p = { ...s, clef:zwei ? 'gf' : s.clef || 'g', beats, sig:s.sig || [beats, 4], u:s.u || 1, tonart:s.tonart || 0, vor:s.vor !== undefined ? s.vor : eins < beats ? beats - eins : 0, takte, zwei, lang };
+  p.teile = takte.flat().filter(n => !n.pause); // alle Töne und Akkorde zum Zeichnen
+  p.noten = ereignisse(p); // vor = Schläge, die vor dem Auftakt fehlen
+  return p;
 }
-const zufallsreihe = a => {
-  const r = []; while (r.length < 8) { const x = a[Math.floor(Math.random() * a.length)]; if (x !== r[r.length - 1]) r.push(x); }
+// Was gleichzeitig anzuschlagen ist, wird ein Ereignis. hand: 'b' beide, 'r' nur rechts, 'l' nur links (die andere Hand bleibt blass)
+function ereignisse(p, hand = 'b') {
+  const ev = [];
+  for (const n of p.teile) {
+    n.weg = hand !== 'b' && (hand === 'l') !== !!n.links; n.i = undefined; if (n.weg || n.bogen) continue;
+    const e = ev[ev.length - 1]; if (e && Math.abs(e.t - n.t) < 1e-6) e.teile.push(n); else ev.push({ t:n.t, teile:[n] });
+  }
+  const out = ev.map((e, i) => {
+    e.teile.forEach(n => { n.i = i; });
+    const tn = e.teile.flatMap(n => n.akk ? n.ton : [n]), ms = tn.map(x => x.midi), fs = tn.map(x => x.f || '');
+    if (tn.length === 1) return Object.assign(e.teile[0], { ms, fs });
+    const sym = e.teile.length === 1 ? AKK.name(ms) : '';
+    return { i, t:e.t, d:Math.max(...e.teile.map(n => n.d)), takt:e.teile[0].takt, teile:e.teile, ms, fs, akk:true, sym, links:e.teile.every(n => n.links), beide:e.teile.some(n => n.links) && e.teile.some(n => !n.links), midi:ms[0], f:'',
+      name:sym || tn.map(x => x.name).join(' '), namen:tn.map(x => x.name) };
+  });
+  for (const n of p.teile) if (n.bogen) n.i = n.von.i;
+  return out;
+}
+const zufallsreihe = (a, n = 8) => {
+  const r = []; while (r.length < n) { const x = a[Math.floor(Math.random() * a.length)]; if (x !== r[r.length - 1]) r.push(x); }
   const z = r.map(x => { const [p, f] = x.split(' '); return p + 'q' + f; });
-  return z.slice(0, 4).join(' ') + ' | ' + z.slice(4).join(' ');
+  const t = []; for (let i = 0; i < z.length; i += 4) t.push(z.slice(i, i + 4).join(' ')); return t.join(' | ');
 };
 
 /* ---------- Notenbild ---------- */
 const BREIT = { s:2.7, e:3, q:3.9, h:5.4, w:7 };
+const TONE = n => n.akk ? n.ton : [n];
+// Platz vor dem Notenkopf für Vorzeichen: eine Spalte, bei engen Akkorden zwei
+const VZB = n => { const v = TONE(n).filter(x => x.vz); return !v.length ? 0 : v.some((x, j) => j && v[j].dn - v[j - 1].dn < 6) ? 2.3 : 1.15; };
+// Ein Takt besteht aus Zeitpunkten (Slots). Was gleichzeitig klingt, steht übereinander, auch in beiden Systemen.
+const SLOTS = new WeakMap();
+function slots(b) {
+  let r = SLOTS.get(b); if (r) return r; r = [];
+  for (const n of b) { let s = r.find(x => Math.abs(x.t - n.t) < 1e-6); if (!s) r.push(s = { t:n.t, w:99, v:0 }); s.w = Math.min(s.w, BREIT[n.art] + (n.punkt ? .8 : 0)); s.v = Math.max(s.v, VZB(n)); }
+  r.sort((a, c) => a.t - c.t); SLOTS.set(b, r); return r;
+}
 function notenbild(p, o) {
   const takte = o.takte ? p.takte.slice(0, o.takte + (p.vor ? 1 : 0)) : p.takte, gross = p.clef === 'gf', W = o.w;
-  const sp = o.sp, x1 = (gross ? 1.6 : .3) * sp, vzl = vorzeichen(p.tonart), kopfB = z => x1 + (z ? 4 : 6.6) * sp + (vzl.length ? vzl.length * .95 + .5 : 0) * sp, wb = n => BREIT[n.art] + (n.punkt ? .8 : 0) + (n.vz ? 1.15 : 0);
-  const tb = b => b.reduce((a, n) => a + wb(n), 1.8);
+  const sp = o.sp, x1 = (gross ? 1.6 : .3) * sp, vzl = vorzeichen(p.tonart), kopfB = z => x1 + (z ? 4 : 6.6) * sp + (vzl.length ? vzl.length * .95 + .5 : 0) * sp;
+  const tb = b => slots(b).reduce((a, s) => a + s.w + s.v, 1.8);
   const av = p.vor ? 1 : 0, teile = k => { const z = [takte.slice(0, k + av)]; for (let i = k + av; i < takte.length; i += k) z.push(takte.slice(i, i + k)); return z; };
   const pro = o.takte || [8, 4, 2, 1].find(k => Math.max(...teile(k).map(z => z.reduce((a, b) => a + tb(b), 0))) * sp + kopfB(0) <= W) || 1, zl = teile(pro);
-  const tief = o.namen && p.clef !== 'f' && p.noten.some(n => !(gross && n.links) && n.dn < 26) ? 1.7 : 0;
-  const oben = (o.finger ? 4.1 : 2.4) * sp, abst = 9.6 * sp, hoch = oben + (gross ? abst : 0) + 4 * sp + (o.namen ? 4.7 + tief : 3) * sp;
+  const alle = takte.flat().filter(n => !n.pause), unten = n => gross ? n.links : p.clef === 'f';
+  const tief = o.namen && p.clef !== 'f' && alle.some(n => !unten(n) && n.dn < 26) ? 1.7 : 0;
+  // Akkorde brauchen mehr Platz für gestapelte Fingerzahlen und Namen
+  const stapel = f => Math.max(1, ...alle.filter(n => n.akk && unten(n) === f).map(n => n.ton.length)) - 1;
+  const symb = alle.some(n => n.akk && !unten(n) && AKK.name(n.ton.map(x => x.midi))) ? 2 : 0, symbU = alle.some(n => n.akk && unten(n) && AKK.name(n.ton.map(x => x.midi))) ? 2 : 0;
+  const fz = 1.45, oben = ((o.finger ? 4.1 + stapel(false) * fz : 2.4) + symb) * sp;
+  const abst = (9.6 + (p.zwei ? 2.6 : 0) + (o.namen ? stapel(false) * fz : 0) + (o.finger ? stapel(true) * fz : 0) + symbU) * sp;
+  const hoch = oben + (gross ? abst : 0) + 4 * sp + (o.namen ? 4.7 + tief + stapel(gross || p.clef === 'f') * fz : 3) * sp;
   const g = (k, x, y, c = '') => `<path class="${c}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${sp})" d="${GLYPH[k]}" fill="currentColor"/>`;
-  let s = '', skala0 = 1, nr = 0, alt = null; const zeilen = zl.length;
+  const rect = (x, y, w, h, c = 'currentColor') => `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" fill="${c}"/>`;
+  let s = '', skala0 = 1, nr = 0; const alt = [null, null], zeilen = zl.length, wahl = o.wahl;
   for (let z = 0; z < zeilen; z++) {
     const tz = zl[z], y0 = z * hoch + oben, kb = kopfB(z), soll = tz.reduce((a, b) => a + tb(b), 0) * sp;
     let sk = (W - 2 - kb) / soll; if (z && tz.length < pro) sk = Math.min(sk, skala0); if (!z) { sk = Math.min(sk, 2.4); skala0 = sk; }
@@ -512,37 +729,57 @@ function notenbild(p, o) {
     const hs = (gross ? abst : 0) + 4 * sp, strich = (x, b) => `<rect x="${x.toFixed(1)}" y="${y0}" width="${(b * sp).toFixed(1)}" height="${hs}" fill="currentColor"/>`;
     if (gross) s += strich(x1, .16) + `<path transform="translate(${x1 - 1.25 * sp} ${y0 + hs}) scale(${sp} ${hs / 4})" d="${GLYPH.br || ''}" fill="currentColor"/>`;
     let x = kb;
-    tz.forEach((b, bi) => {
-      const letzter = nr++ === p.takte.length - 1, bw = tb(b) * sp * sk;
-      let nx = x + 1.5 * sp; const pos = b.map(n => { const r = nx + (n.vz ? 1.15 * sp : 0); nx += wb(n) * sp * sk; return r; });
-      // Achtel innerhalb eines Schlags bekommen einen gemeinsamen Balken
-      const balk = {}; for (let j = 0; j < b.length;) { const e = v => v && v.art === 'e' && !v.punkt && !v.pause, gr = v => Math.floor((v.t + p.vor) / (p.sig[1] === 8 ? 1.5 : 1) + .01); let k = j + 1; if (e(b[j])) while (e(b[k]) && gr(b[k]) === gr(b[j])) k++; if (k - j > 1) for (let m = j; m < k; m++) balk[m] = [j, k - 1]; j = k; }
-      if (gross) { const leer = b[0].links ? 0 : 1; s += g('rw', x + bw / 2 - .6 * sp, y0 + leer * abst + sp); }
-      b.forEach((n, j) => {
-        if (n.pause) { const z = g('r' + n.art, pos[j], y0 + (n.art === 'w' ? 1 : 2) * sp); s += o.edit ? `<g class="n" data-q="${n.q}" data-y="${Math.round(y0 - oben)}"><rect class="sp" x="${(pos[j] - .9 * sp).toFixed(1)}" y="${(y0 - oben + 2).toFixed(1)}" width="${3.2 * sp}" height="${(hoch - 4).toFixed(1)}" rx="6"/>${z}</g>` : z; return; }
-        const bass = n.links && p.clef !== 'g', y = y0 + (gross && bass ? abst : 0), topDn = bass ? 26 : 38, ny = y + (topDn - n.dn) * sp / 2, px = pos[j], mitte = topDn - 4;
-        const kw = (n.art === 'w' ? 1.69 : 1.18) * sp, bx = px - .9 * sp, bb = (j + 1 < b.length ? pos[j + 1] : x + bw) - px;
+    tz.forEach(b => {
+      const bt = nr++, letzter = bt === p.takte.length - 1, bw = tb(b) * sp * sk, sl = slots(b);
+      // Abschnitt markieren und ganze Takte antippbar machen
+      if (wahl && bt >= wahl[0] && bt <= wahl[1]) s += `<rect class="bereich" x="${(x + (bt === wahl[0] ? .3 * sp : 0)).toFixed(1)}" y="${(y0 - oben + 3).toFixed(1)}" width="${(bw - (bt === wahl[0] ? .3 * sp : 0)).toFixed(1)}" height="${(hoch - 6).toFixed(1)}"/>`;
+      if (o.taktwahl) s += `<rect class="tk" data-t="${bt}" x="${x.toFixed(1)}" y="${(y0 - oben).toFixed(1)}" width="${bw.toFixed(1)}" height="${hoch.toFixed(1)}"/>`;
+      let nx = x + 1.5 * sp; sl.forEach(q => { q.x = nx + q.v * sp; nx += (q.w + q.v) * sp * sk; });
+      const xs = n => sl.find(q => Math.abs(q.t - n.t) < 1e-6), nach = n => { const j = sl.indexOf(xs(n)); return j + 1 < sl.length ? sl[j + 1].x : x + bw; };
+      // Achtel innerhalb eines Schlags bekommen einen gemeinsamen Balken (je Stimme)
+      const balk = new Map();
+      for (const st of [0, 1]) { const v = b.filter(n => (n.stimme || 0) === st), e = n => n && n.art === 'e' && !n.punkt && !n.pause && !n.akk, gr = n => Math.floor((n.t + p.vor) / (p.sig[1] === 8 ? 1.5 : 1) + .01);
+        for (let j = 0; j < v.length;) { let k = j + 1; if (e(v[j])) while (e(v[k]) && gr(v[k]) === gr(v[j])) k++; if (k - j > 1) for (let m = j; m < k; m++) balk.set(v[m], v.slice(j, k)); j = k; } }
+      if (gross) [0, 1].forEach(k => { if (!b.some(n => !!unten(n) === !!k)) s += g('rw', x + bw / 2 - .6 * sp, y0 + k * abst + sp); });
+      b.forEach(n => {
+        const bass = unten(n), y = y0 + (gross && bass ? abst : 0), px = xs(n).x, attr = `data-t="${bt}" data-y="${Math.round(y0 - oben)}"${o.edit ? ` data-q="${n.q}"` : ''}`;
+        if (n.pause) { const r = g('r' + n.art, px, y + (n.art === 'w' ? 1 : 2) * sp) + (n.punkt ? `<circle cx="${(px + 2.2 * sp).toFixed(1)}" cy="${(y + 1.5 * sp).toFixed(1)}" r="${(.22 * sp).toFixed(2)}" fill="currentColor"/>` : '');
+          s += o.edit ? `<g class="n" ${attr}><rect class="sp" x="${(px - .9 * sp).toFixed(1)}" y="${(y0 - oben + 2).toFixed(1)}" width="${3.2 * sp}" height="${(hoch - 4).toFixed(1)}" rx="6"/>${r}</g>` : r; return; }
+        const topDn = bass ? 26 : 38, mitte = topDn - 4, yv = dn => y + (topDn - dn) * sp / 2, tn = TONE(n), lo = tn[0], hi = tn[tn.length - 1];
+        const kw = (n.art === 'w' ? 1.69 : 1.18) * sp, bx = px - .9 * sp, bb = nach(n) - px;
         let q = `<rect class="sp" x="${bx.toFixed(1)}" y="${(y0 - oben + 2).toFixed(1)}" width="${Math.min(bb, 4.4 * sp).toFixed(1)}" height="${(hoch - 4).toFixed(1)}" rx="6"/>`;
-        for (let l = topDn + 2; l <= n.dn; l += 2) q += hilfs(l); for (let l = topDn - 10; l >= n.dn; l -= 2) q += hilfs(l);
-        function hilfs(l) { return `<rect x="${(px - .45 * sp).toFixed(1)}" y="${(y + (topDn - l) * sp / 2 - .08 * sp).toFixed(1)}" width="${(kw + .9 * sp).toFixed(1)}" height="${(.16 * sp).toFixed(2)}" fill="currentColor"/>`; }
-        q += g('es'.includes(n.art) ? 'q' : n.art, px, ny); if (n.vz) q += g('x' + n.vz, px - 1.25 * sp, ny);
-        if (n.punkt) q += `<circle cx="${(px + kw + .6 * sp).toFixed(1)}" cy="${(ny - ((n.dn - topDn) % 2 ? 0 : .5 * sp)).toFixed(1)}" r="${(.22 * sp).toFixed(2)}" fill="currentColor"/>`;
-        let fy = Math.min(y - 1.9 * sp, ny - 1.6 * sp);
+        const hilfs = l => rect(px - .45 * sp, yv(l) - .08 * sp, kw + .9 * sp + (n.akk && tn.some((u, j) => j && u.dn - tn[j - 1].dn === 1) ? kw : 0), .16 * sp);
+        for (let l = topDn + 2; l <= hi.dn; l += 2) q += hilfs(l); for (let l = topDn - 10; l >= lo.dn; l -= 2) q += hilfs(l);
+        // Halsrichtung: nach der Mitte des Akkords bzw. der Balkengruppe
+        const bl = balk.get(n), dns = bl ? bl.map(v => v.dn) : [lo.dn, hi.dn], auf = bl ? dns.reduce((a, v) => a + v, 0) / dns.length <= mitte : (lo.dn + hi.dn) / 2 < mitte;
+        // Notenköpfe; bei Sekunden rückt ein Kopf auf die andere Seite des Halses
+        let seite = 0; tn.forEach((u, j) => {
+          const zweit = j && u.dn - tn[j - 1].dn === 1 && !seite; seite = zweit ? 1 : 0;
+          const hx = px + (zweit ? (auf ? kw - .12 * sp : -(kw - .12 * sp)) : 0), uy = yv(u.dn);
+          q += g('es'.includes(n.art) ? 'q' : n.art, hx, uy);
+          if (u.vz) { const sp2 = tn.filter(v => v.vz).indexOf(u), eng = sp2 && tn.filter(v => v.vz)[sp2 - 1].dn > u.dn - 6; q += g('x' + u.vz, px - (1.25 + (eng && sp2 % 2 ? 1.1 : 0)) * sp, uy); }
+          if (n.punkt) q += `<circle cx="${(px + kw + .6 * sp + (zweit && auf ? kw : 0)).toFixed(1)}" cy="${(uy - ((u.dn - topDn) % 2 ? 0 : .5 * sp)).toFixed(1)}" r="${(.22 * sp).toFixed(2)}" fill="currentColor"/>`;
+        });
+        const nyLo = yv(lo.dn), nyHi = yv(hi.dn);
+        let fy = Math.min(y - 1.9 * sp, nyHi - 1.6 * sp);
         if (n.art !== 'w') {
-          const bl = balk[j], grp = bl ? b.slice(bl[0], bl[1] + 1) : [n], dns = grp.map(v => v.dn);
-          const auf = bl ? dns.reduce((a, v) => a + v, 0) / dns.length <= mitte : n.dn < mitte, hx = auf ? px + kw - .12 * sp : px, dy = auf ? -1 : 1;
-          let ende = ny + dy * 3.5 * sp;
+          const hx = auf ? px + kw - .12 * sp : px, dy = auf ? -1 : 1, start = auf ? nyLo : nyHi, spitze = auf ? nyHi : nyLo;
+          let ende = spitze + dy * 3.5 * sp;
           if (bl) {
             ende = y + (topDn - (auf ? Math.max(...dns) : Math.min(...dns))) * sp / 2 + dy * 3.3 * sp; if (auf) fy = Math.min(fy, ende - .6 * sp);
-            if (j === bl[0]) { const x2 = pos[bl[1]] + (auf ? kw : .12 * sp); q += `<rect x="${hx.toFixed(1)}" y="${(auf ? ende : ende - .5 * sp).toFixed(1)}" width="${(x2 - hx).toFixed(1)}" height="${(.5 * sp).toFixed(1)}" fill="currentColor"/>`; }
-          } else if ('es'.includes(n.art)) q += g((n.art === 'e' ? 'f' : 's') + (auf ? 'u' : 'd'), hx, ende);
-          q += `<rect x="${hx.toFixed(1)}" y="${(Math.min(ny, ende) + (auf ? 0 : .15 * sp)).toFixed(1)}" width="${(.12 * sp).toFixed(2)}" height="${(Math.abs(ende - ny) - .15 * sp).toFixed(1)}" fill="currentColor"/>`;
+            if (n === bl[0]) { const x2 = xs(bl[bl.length - 1]).x + (auf ? kw : .12 * sp); q += rect(hx, auf ? ende : ende - .5 * sp, x2 - hx, .5 * sp); }
+          } else if ('es'.includes(n.art)) { q += g((n.art === 'e' ? 'f' : 's') + (auf ? 'u' : 'd'), hx, ende); if (auf) fy = Math.min(fy, ende - .6 * sp); }
+          else if (auf) fy = Math.min(fy, ende - .6 * sp);
+          q += rect(hx, Math.min(start, ende) + (auf ? 0 : .15 * sp), .12 * sp, Math.abs(ende - start) - .15 * sp);
         }
-        if (o.finger && n.f) q += `<text class="fi" x="${(px + kw / 2).toFixed(1)}" y="${fy.toFixed(1)}">${n.links && p.clef === 'g' ? 'L' : ''}${n.f}</text>`;
-        if (n.bogen && alt) q += bogen(alt.z === z ? alt.x : kb - .6 * sp, px + kw / 2, ny, n.dn < mitte ? 1 : -1) + (alt.z === z ? '' : bogen(alt.x, W - 4, alt.y, n.dn < mitte ? 1 : -1));
-        alt = { x:px + kw / 2, y:ny, z };
-        if (o.namen && !n.bogen) q += `<text x="${(px + kw / 2).toFixed(1)}" y="${Math.max(y + (7.2 + tief) * sp, ny + 2.3 * sp).toFixed(1)}">${n.name}</text>`;
-        s += `<g class="n" data-i="${n.i}"${o.edit ? ` data-q="${n.q}"` : ''} data-y="${Math.round(y0 - oben)}">${q}</g>`;
+        const mitL = n.links && p.clef === 'g' ? 'L' : '';
+        if (o.finger) [...tn].reverse().forEach((u, j) => { if (u.f || (!n.akk && n.f)) q += `<text class="fi" x="${(px + kw / 2).toFixed(1)}" y="${(fy - (tn.length - 1 - j) * fz * sp).toFixed(1)}">${mitL}${u.f || n.f}</text>`; });
+        if (n.akk) { const sy = AKK.name(tn.map(u => u.midi)); if (sy) q += `<text class="ak" x="${(px + kw / 2).toFixed(1)}" y="${(bass ? y - (o.finger ? 2.4 + (tn.length - 1) * fz : 0) * sp - 1.1 * sp : y0 - oben + 1.6 * sp).toFixed(1)}">${sy}</text>`; }
+        const st = n.stimme || 0;
+        if (n.bogen && alt[st]) { const a = alt[st], ny = yv(n.dn); q += bogen(a.z === z ? a.x : kb - .6 * sp, px + kw / 2, ny, n.dn < mitte ? 1 : -1) + (a.z === z ? '' : bogen(a.x, W - 4, a.y, n.dn < mitte ? 1 : -1)); }
+        alt[st] = { x:px + kw / 2, y:yv(n.dn), z };
+        if (o.namen && !n.bogen) { const y1 = Math.max(y + (7.2 + tief) * sp, nyLo + 2.3 * sp); [...tn].reverse().forEach((u, j) => { q += `<text x="${(px + kw / 2).toFixed(1)}" y="${(y1 + j * fz * sp).toFixed(1)}">${u.name}</text>`; }); }
+        s += `<g class="n${n.weg ? ' weg' : ''}"${n.i !== undefined ? ` data-i="${n.i}"` : ''} ${attr}>${q}</g>`;
       });
       x += bw;
       s += letzter && o.edit ? `<rect x="${(x - .7 * sp).toFixed(1)}" y="${(y0 - sp).toFixed(1)}" width="3" height="${6 * sp}" rx="1.5" class="marke"/>` : letzter && !o.takte ? strich(x - 1.1 * sp, .16) + strich(x - .5 * sp, .5) : strich(x - .16 * sp, .16);
@@ -586,7 +823,7 @@ function ruhe() { laufend.forEach(o => { try { o.stop(); } catch (e) {} }); lauf
 /* ---------- Mikrofon ---------- */
 const det = new NoteDetector(); det.offset = S.stimmung; det.stufe = S.stufe;
 const dB = x => Math.round(20 * Math.log10(Math.max(x, 1e-6))), balken = x => Math.min(100, Math.max(0, (20 * Math.log10(Math.max(x, 1e-6)) + 88) / 68 * 100));
-let strom = null, ana = null, puffer = null, mikFehler = '';
+let strom = null, ana = null, ana2 = null, spek = null, puffer = null, mikFehler = '';
 async function mikAn() {
   mikFehler = '';
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { mikFehler = 'Hier ist das Mikrofon gesperrt. Es funktioniert nur, wenn die Seite über eine https-Adresse geöffnet wird, zum Beispiel über GitHub Pages.'; return false; }
@@ -601,15 +838,19 @@ async function mikAn() {
   let kette = q; for (const [typ, f, g] of [['highpass', 85, .54], ['highpass', 85, 1.31], ['lowpass', 5000, .707]]) { const b = ac.createBiquadFilter(); b.type = typ; b.frequency.value = f; b.Q.value = 20 * Math.log10(g); // hier in dB
     kette.connect(b); kette = b; }
   kette.connect(ana); ana.connect(leise); leise.connect(ac.destination);
+  // zweiter, feinerer Blick ins Spektrum für Akkorde
+  ana2 = ac.createAnalyser(); ana2.fftSize = 16384; ana2.smoothingTimeConstant = 0; kette.connect(ana2); spek = new Float32Array(ana2.frequencyBinCount);
   puffer = new Float32Array(2048); det.reset();
   strom.getAudioTracks()[0].addEventListener('ended', () => { mikAus(); });
   kopfzeile(); wach(); return true;
 }
-function mikAus() { if (strom) strom.getTracks().forEach(t => t.stop()); strom = ana = null; kopfzeile(); if (ansicht.neu) ansicht.neu(); }
+function mikAus() { if (strom) strom.getTracks().forEach(t => t.stop()); strom = ana = ana2 = null; kopfzeile(); if (ansicht.neu) ansicht.neu(); }
 let sperre = null;
 async function wach() { try { sperre = await navigator.wakeLock.request('screen'); } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (ac && ac.state !== 'running') ac.resume(); if (strom) wach(); det.reset(); } });
 
+// Pegel einer einzelnen Frequenz im kurzen Puffer (Hann-Fenster), in dB
+function goertzel(b, sr, f) { const N = b.length, w = 2 * Math.PI * f / sr, c = 2 * Math.cos(w); let s1 = 0, s2 = 0; for (let j = 0; j < N; j++) { const s0 = b[j] * (.5 - .5 * Math.cos(2 * Math.PI * j / N)) + c * s1 - s2; s2 = s1; s1 = s0; } return 10 * Math.log10(Math.max(1e-20, s1 * s1 + s2 * s2 - c * s1 * s2)); }
 let gehoert = null, gehoertBis = 0;
 function schleife() {
   const t = jetzt();
@@ -618,6 +859,8 @@ function schleife() {
     const ev = det.push(puffer, ac.sampleRate, t), pe = balken(det.level);
     const pb = $('pegelbalken'); if (pb) pb.style.width = pe + '%'; const pk = $('pegelkopf'); if (pk) pk.style.width = pe + '%';
     if (ansicht.pegel) ansicht.pegel(t);
+    if (window.SPUR && det.lastOnset !== window._lo) { window._lo = det.lastOnset; SPUR.push([+t.toFixed(2), 'onset', +det.lastOnset.toFixed(2), +dB(det.level), +dB(det.gate)]); }
+    if (window.SPUR && ev.length) SPUR.push([+t.toFixed(2), 'det', ev.map(e => e.type[0] + e.midi).join(' '), det.erwartet]);
     if (t > stumm) for (const e of ev) {
       if (e.type === 'note') { zeigeGehoert(e.midi); if (ansicht.ton) ansicht.ton(e.midi, e.t, false, e); }
       else if (ansicht.sicher) ansicht.sicher(e.midi, e);
@@ -644,7 +887,12 @@ function klaviatur(lo = 60, hi = 72, drei) {
 const tEl = m => $('tasten').querySelector(`[data-m="${m}"]`);
 function taste(m, c, an) { let e = tEl(m); if (e) e.classList.toggle(c, an); }
 function blitz(m, c) { const e = tEl(m); if (!e) return; e.classList.add(c); setTimeout(() => e.classList.remove(c), 320); }
-function ziel(m, f) { $('tasten').querySelectorAll('.ziel').forEach(e => e.classList.remove('ziel')); const e = m === null ? null : tEl(m); if (e) { e.classList.add('ziel'); const x = e.querySelector('em'); x.textContent = f || ''; x.style.display = f ? '' : 'none'; } }
+// Zieltasten markieren: eine Taste oder mehrere (Akkord), f = Fingerzahl(en)
+function ziel(m, f) {
+  $('tasten').querySelectorAll('.ziel').forEach(e => { e.classList.remove('ziel'); e.querySelector('em').style.display = 'none'; }); if (m === null || m === undefined) return;
+  const ms = [].concat(m), fs = [].concat(f === undefined ? [] : f);
+  ms.forEach((v, j) => { const e = tEl(v); if (!e) return; e.classList.add('ziel'); const x = e.querySelector('em'); x.textContent = fs[j] || ''; x.style.display = fs[j] ? '' : 'none'; });
+}
 $('tasten').addEventListener('pointerdown', ev => {
   const e = ev.target.closest('.ta'); if (!e) return; ev.preventDefault();
   const m = +e.dataset.m; ton_an(); klang(m, ac.currentTime + .005, .9); zeigeGehoert(m); if (ansicht.ton) ansicht.ton(m, jetzt(), true);
@@ -670,135 +918,281 @@ function eigenStueck(l) {
   const [beats, u] = TAKTE[l.takt], tk = inTakte({ ...l, beats });
   return stueck({ id:l.id, eigen:l, title:l.title || 'Ohne Titel', by:`Eigenes Lied, ${l.noten.filter(x => x.m !== null).length} Töne`, clef:l.hand === 'l' ? 'f' : 'g', beats, u, sig:l.takt.split('/').map(Number), tonart:l.tonart, vor:l.auf ? beats - l.auf : 0, bpm:l.bpm ? l.bpm / .75 : 96, ...tk });
 }
-function start() {
+function start(zu) {
   wechsel('Klavier', false); ansicht = { zurueck:start, neu:start }; klaviatur();
   const weiter = LEKTIONEN.find(l => !S.fertig[l.id]);
-  const lied = s => `<li><button data-s="${s.id}"><span class="tx"><b>${esc(s.title)}</b><small>${esc(s.by)}</small></span>${S.best[s.id] ? `<span class="ok">${S.best[s.id]} % im Takt</span>` : S.fertig[s.id] ? '<span class="ok">Geübt</span>' : ''}<span class="inc">${notenbild(s, { w:200, sp:5, takte:Math.min(s.takte.length - (s.vor ? 1 : 0), s.beats === 3 && !s.vor && !s.eigen ? 3 : s.beats > 4 ? 1 : 2) || 1 })}</span></button></li>`;
-  $('blatt').innerHTML = `<div class="start"><section><h2>Grundlagen</h2><ul class="liste">${LEKTIONEN.map((l, i) => `<li><button data-l="${l.id}"><span class="nr">${i + 1}</span><span class="tx"><b>${l.title}</b><small>${l.kurz}</small></span>${S.fertig[l.id] ? '<span class="ok">Fertig</span>' : l === weiter ? '<span class="weiter">Weiter</span>' : ''}</button></li>`).join('')}</ul><p class="mess" style="margin-top:12px">Version 5 vom 21.12.2026</p></section>
+  const bester = id => Math.max(0, ...Object.keys(S.best).filter(k => k === id || k.startsWith(id + '-')).map(k => S.best[k])), geuebt = id => Object.keys(S.fertig).some(k => k === id || k.startsWith(id + '-'));
+  const zeile = (l, i, w) => `<li><button data-l="${l.id}"><span class="nr">${i + 1}</span><span class="tx"><b>${l.title}</b><small>${l.kurz}</small></span>${S.fertig[l.id] ? '<span class="ok">Fertig</span>' : w ? '<span class="weiter">Weiter</span>' : ''}</button></li>`;
+  const lied = s => `<li><button data-s="${s.id}"><span class="tx"><b>${esc(s.title)}</b><small>${esc(s.by)}</small></span>${s.stufen ? '<span class="dreist">3 Stufen</span>' : ''}${bester(s.id) ? `<span class="ok">${bester(s.id)} % im Takt</span>` : geuebt(s.id) ? '<span class="ok">Geübt</span>' : ''}<span class="inc">${notenbild(s, { w:200, sp:5, takte:Math.min(s.takte.length - (s.vor ? 1 : 0), s.beats === 3 && !s.vor && !s.eigen ? 3 : s.beats > 4 ? 1 : 2) || 1 })}</span></button></li>`;
+  $('blatt').innerHTML = `<div class="start"><section><h2>Grundlagen</h2><ul class="liste">${LEKTIONEN.map((l, i) => zeile(l, i, l === weiter)).join('')}</ul>
+    <h2 class="kurse">Kurse</h2><p class="mess">Für zwischendurch und als längere Übungseinheit, in beliebiger Reihenfolge.</p>${KURSE.map(k => `<p class="stufe">${k.title} <span>· ${k.kurz}</span>${k.lektionen.every(l => S.fertig[l.id]) ? ' <span class="ok">Fertig</span>' : ''}</p><ul class="liste">${k.lektionen.map((l, i) => zeile(l, i)).join('')}</ul>`).join('')}
+    <p class="mess" style="margin-top:14px">Version 8 vom 24.12.2026</p></section>
     <section><div class="lk"><h2>Lieder</h2><button class="knopf" id="neuesLied">Neues Lied</button></div><div class="filter" id="filter">${[['', 'Alle'], ['e', 'Eigene'], ['w', 'Weihnachten'], ['k', 'Christlich']].map(([k, t]) => `<button data-f="${k}" aria-pressed="${(S.filter || '') === k}">${t}</button>`).join('')}</div>${EIGEN.length && (!S.filter || S.filter === 'e') ? `<p class="stufe">Eigene Lieder</p><ul class="liste">${EIGEN.map(l => lied(eigenStueck(l))).join('')}</ul>` : ''}${!EIGEN.length && S.filter === 'e' ? '<p class="leer">Noch kein eigenes Lied. Tippe auf „Neues Lied“ und gib eine Melodie ein oder spiel sie am Klavier vor.</p>' : ''}${[[1, 'Fünf Töne, eine Handlage (nach Lektion 2)'], [2, 'Etwas mehr Umfang'], [3, 'Wandernde Hand (nach Lektion 6)']].map(([n, t]) => { const l = STUECKE.filter(s => s.level === n && (!S.filter || (s.art || '').includes(S.filter))); return l.length ? `<p class="stufe">${t}</p><ul class="liste">${l.map(lied).join('')}</ul>` : ''; }).join('')}</section></div>`;
+  if (zu) { const e = $('blatt').querySelector(`[data-l="${zu}"]`); if (e) e.scrollIntoView({ block:'center' }); }
 }
 $('blatt').addEventListener('click', e => {
   const f = e.target.closest('[data-f]'); if (f) { S.filter = f.dataset.f; sichern(); const y = $('blatt').scrollTop; start(); $('blatt').scrollTop = y; return; }
   if (e.target.closest('#neuesLied')) { editor({ id:'e' + Date.now(), title:'', takt:'4/4', auf:0, tonart:0, hand:'r', noten:[] }); return; }
   const b = e.target.closest('[data-l],[data-s]'); if (!b) return;
-  if (b.dataset.l) lektion(LEKTIONEN.find(l => l.id === b.dataset.l), 0); else { const l = EIGEN.find(l => l.id === b.dataset.s); liedseite(l ? eigenStueck(l) : STUECKE.find(s => s.id === b.dataset.s)); }
+  if (b.dataset.l) lektion(ALLE.find(l => l.id === b.dataset.l), 0); else { const l = EIGEN.find(l => l.id === b.dataset.s); liedseite(l ? eigenStueck(l) : STUECKE.find(s => s.id === b.dataset.s)); }
 });
 
 /* ---------- Spielen ---------- */
+const liste = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' und ' + a[a.length - 1];
+const teileVon = e => e.teile || [e], mehr = e => e.ms.length > 1;
+const taktName = (p, b) => p.vor && !b ? 'Auftakt' : 'Takt ' + (b + (p.vor ? 0 : 1));
 function spieler(p, o) {
-  const N = p.noten, bpm0 = S.tempo[o.key] || Math.round((p.bpm || 72) * (o.lied ? .75 : 1));
+  const N = p.noten = ereignisse(p, o.hand || 'b'), bpm0 = S.tempo[o.key] || Math.round((p.bpm || 72) * (o.lied ? .75 : 1));
   let i = 0, modus = 'warten', fehler = new Set(), t0 = 0, sps = 1, urteil = [], abw = [], zuletzt = -1, fertig = false, los = false, seit = 0, gesprungen = 0;
-  const passt = (m, n) => S.oktave ? m === n.midi : (m - n.midi) % 12 === 0;
-  const F = new Folger(N, passt, () => S.mit && !o.blind);
+  let ab0 = 0, ak = null, wahl = null, waehlen = 0, w0 = 0, runde = 0, rundeText = '', akT = {}, uhr = 0, einB = 0;
+  const eins = (m, x) => S.oktave ? m === x : (m - x) % 12 === 0;
+  const passt = (m, n) => !mehr(n) && eins(m, n.midi);
+  // Was die andere Hand gerade noch hält (lange Basstöne): Das hört das Mikrofon mit, es ist aber kein Fehler
+  { const aktiv = p.teile.filter(n => !n.weg && !n.bogen); N.forEach(e => { e.halt = aktiv.filter(n => n.t < e.t - 1e-6 && n.t + n.d > e.t + 1e-6).flatMap(n => TONE(n).map(x => x.midi)); }); }
+  // Ton, dessen Name gerade schon klingt (Wiederholung, Oktave im Bass): Der Anschlag geht im Gemisch leicht unter
+  N.forEach((e, k) => { e.wieder = !mehr(e) && e.halt.length > 0 && (k > 0 && N[k - 1].ms.some(v => eins(v, e.midi)) || e.halt.some(v => eins(v, e.midi))); });
+  const gehalten = m => !passt(m, N[i]) && !(mehr(N[i]) && N[i].ms.some(v => eins(m, v))) && N[i].halt.some(v => eins(m, v));
+  let pegelVerlauf = [];
+  const F = new Folger(N, passt, () => S.mit && !o.blind, (m, n) => mehr(n) ? n.ms.some(v => eins(m, v)) : passt(m, n));
   const namen = () => o.blind ? false : o.namen || S.namen, box = $('noten'), st = $('status');
   const els = () => box.querySelectorAll('.n'), kl = (k, c, an = true) => box.querySelectorAll(`.n[data-i="${k}"]`).forEach(e => e.classList.toggle(c, an));
+  // Abschnitt: erstes und letztes Ereignis, Anfang und Ende in Schlägen
+  const bereich = () => {
+    if (!wahl) return { a:0, e:N.length - 1, tA:0, tE:p.lang };
+    const a = N.findIndex(n => n.takt >= wahl[0]), e = N.length - 1 - [...N].reverse().findIndex(n => n.takt <= wahl[1]);
+    const tA = Math.min(...p.takte[wahl[0]].map(n => n.t)), tE = Math.max(...p.takte[wahl[1]].map(n => n.t + DAUER[n.art] * (n.punkt ? 1.5 : 1)));
+    return { a, e, tA, tE };
+  };
   function malen() {
     if (p.ohne) { box.className = 'mitte'; return; }
-    box.className = ''; const w = Math.max(260, box.clientWidth - parseFloat(getComputedStyle(box).paddingLeft) * 2);
-    box.innerHTML = notenbild(p, { w, sp:Math.max(8, Math.min(11, w / 92)), namen:namen(), finger:S.finger && !o.blind });
+    box.className = waehlen ? 'waehlen' : ''; const w = Math.max(260, box.clientWidth - parseFloat(getComputedStyle(box).paddingLeft) * 2);
+    box.innerHTML = notenbild(p, { w, sp:Math.max(8, Math.min(11, w / 92)), namen:namen(), finger:S.finger && !o.blind, wahl:waehlen === 2 ? [w0, w0] : wahl, taktwahl:!!waehlen });
     N.forEach((n, k) => { if (urteil[k]) kl(k, urteil[k]); }); marke();
     if (box.scrollHeight <= box.clientHeight + 2) box.classList.add('mitte');
   }
   function marke() {
     els().forEach(e => e.classList.remove('cur'));
-    if (fertig || i >= N.length || i < 0) return; kl(i, 'cur');
+    if (fertig || i >= N.length || i < 0 || waehlen) return; kl(i, 'cur');
     const e = box.querySelector(`.n[data-i="${i}"]`); if (e) { const y = +e.dataset.y, h = +e.querySelector('.sp').getAttribute('height'); if (y < box.scrollTop || y + h > box.scrollTop + box.clientHeight) box.scrollTop = Math.max(0, y - 6); }
   }
   const sagen = (t, txt, c = '') => { st.className = c; st.innerHTML = (t ? `<span class="t">${t}</span>` : '') + `<span>${txt}</span>`; };
   const wie = n => n.f && S.finger ? `mit Finger ${n.f}${n.links ? ' der linken Hand' : ''}` : '';
-  function auftrag() {
-    const n = N[i]; det.erwartet = n.midi; seit = jetzt(); $('nach').innerHTML = ''; marke(); if (o.blind) { ziel(null); sagen('', 'Welche Taste ist die blaue Note?'); return; }
-    ziel(n.midi, S.finger ? n.f : ''); sagen(n.name, `Spiel ${n.name} ${wie(n)}`);
+  const fing = n => S.finger && n.fs.some(Boolean);
+  function akkText(n) {
+    if (n.beide) { const h = l => n.teile.filter(t => !!t.links === l).flatMap(TONE).map(x => x.name + (S.finger && x.f ? ` (${x.f})` : '')); return `Zusammen: links ${liste(h(true))}, rechts ${liste(h(false))}`; }
+    return `${n.sym ? AKK.lang(n.sym) + ': ' : ''}${liste(n.namen)} zusammen${fing(n) ? ' mit ' + liste(n.fs) : ''}${n.links && p.clef !== 'f' ? ', linke Hand' : ''}`;
+  }
+  function auftrag(vorweg = '') {
+    const n = N[i]; ak = { zeit:{}, run:0 }; ab0 = seit = jetzt(); pegelVerlauf = []; det.erwartet = n.ms[0]; $('nach').innerHTML = ''; marke(); if (o.blind) { ziel(null); sagen('', vorweg + 'Welche Taste ist die blaue Note?'); return; }
+    ziel(n.ms, S.finger ? n.fs : []);
+    if (mehr(n)) sagen(n.sym || '', vorweg + akkText(n)); else sagen(n.name, vorweg + `Spiel ${n.name} ${wie(n)}`);
     if (p.ohne) box.innerHTML = `<div class="gross">${n.name}<small>${i + 1} von ${N.length}</small></div>`;
   }
   function modi() { const m = $('modi'); if (m) m.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === modus)); const tk = $('schlaege'); if (tk) tk.style.visibility = modus === 'takt' ? '' : 'hidden'; }
-  function neu(m = 'warten', ab = 0) {
-    ruhe(); modus = m; i = ab; fehler = new Set(); urteil = []; abw = []; fertig = false; zuletzt = -1; gesprungen = 0; F.start(ab); det.erwartet = null; ziel(null);
-    els().forEach(e => e.classList.remove('ok', 'bad', 'aus', 'cur')); modi(); $('nach').innerHTML = ''; box.scrollTop = 0;
-    if (m === 'warten') return auftrag();
+  const bereichName = () => taktName(p, wahl[0]) + (wahl[1] > wahl[0] ? ' bis ' + (wahl[1] + (p.vor ? 0 : 1)) : '');
+  function abschnittKnopf() {
+    const b = $('abschnitt'); if (!b) return; b.textContent = waehlen ? 'Abbrechen' : wahl ? 'Abschnitt aus' : 'Abschnitt wiederholen'; b.classList.toggle('an', !!(wahl || waehlen));
+    const sc = $('o-schneller'); if (sc) sc.closest('label').hidden = !wahl;
+  }
+  function neu(m = 'warten', ab) {
+    ruhe(); modus = m; const B = bereich(); i = ab === undefined || ab < B.a || ab > B.e ? B.a : ab; fehler = new Set(); urteil = []; abw = []; fertig = false; zuletzt = -1; gesprungen = 0; akT = {};
+    if ($('neustart')) $('neustart').classList.remove('an'); F.start(i); det.erwartet = null; ziel(null);
+    els().forEach(e => e.classList.remove('ok', 'bad', 'aus', 'cur')); modi(); $('nach').innerHTML = ''; if (!wahl) box.scrollTop = 0;
+    if (m === 'warten') { uhr = 0; return auftrag(o.uhr ? 'Die Uhr startet mit dem ersten Ton. ' : ''); }
     ton_an(); sps = 60 / +($('tempo') ? $('tempo').value : bpm0);
-    if (m === 'hoeren') { t0 = jetzt() + .25 - N[ab].t * sps; const a0 = ac.currentTime + .25; for (const n of N.slice(ab)) klang(n.midi, a0 + (n.t - N[ab].t) * sps, n.d * sps * .92, .9); stumm = jetzt() + (p.lang - N[ab].t) * sps + .6; i = ab - 1; sagen('', 'Hör zu und verfolge die Noten.'); }
-    else { const ein = p.beats + p.vor; t0 = jetzt() + .3 + ein * sps; const a0 = ac.currentTime + .3; for (let j = 0; j * p.u < ein + (S.klick ? p.lang : 0) - .01; j++) klick(a0 + j * p.u * sps, !(j % (p.beats / p.u))); i = -1; los = false; det.reset(); }
+    if (m === 'hoeren') {
+      const v = N[i].t; t0 = jetzt() + .25 - v * sps; const a0 = ac.currentTime + .25;
+      for (const n of p.teile) if (!n.bogen && n.t >= v - 1e-6 && n.t < B.tE - 1e-6) for (const x of TONE(n)) klang(x.midi, a0 + (n.t - v) * sps, n.d * sps * .92, .9);
+      stumm = jetzt() + (B.tE - v) * sps + .6; i -= 1; sagen('', wahl ? `${bereichName()} in Schleife. Tippe auf „Üben“, um selbst zu spielen.` : 'Hör zu und verfolge die Noten.');
+    } else {
+      const ein = einB = B.tA > 1e-6 ? p.beats : p.beats + p.vor; t0 = jetzt() + .3 + (ein - B.tA) * sps; const a0 = ac.currentTime + .3;
+      for (let j = 0; j * p.u < ein + (S.klick ? B.tE - B.tA : 0) - .01; j++) klick(a0 + j * p.u * sps, !(j % (p.beats / p.u)));
+      i = B.a - 1; los = false; det.reset();
+    }
   }
   // r = Antwort des Folgers: getroffene und ausgelassene Noten einfärben, dann weiter
   function weiter(r) {
+    if (window.SPUR) SPUR.push([+jetzt().toFixed(2), i, JSON.stringify(r)]);
     for (const k of r.aus) { urteil[k] = 'aus'; fehler.add(k); gesprungen++; kl(k, 'aus'); }
-    for (const k of r.k) { if (urteil[k] === 'aus') gesprungen--; urteil[k] = 'ok'; kl(k, 'aus', false); kl(k, 'ok'); blitz(N[k].midi, 'gut'); }
-    i = F.i; if (i >= N.length) return ende(); auftrag();
+    for (const k of r.k) { if (urteil[k] === 'aus') gesprungen--; urteil[k] = 'ok'; kl(k, 'aus', false); kl(k, 'ok'); N[k].ms.forEach(m => blitz(m, 'gut')); }
+    i = F.i; const B = bereich();
+    if (wahl && i > B.e) { // Abschnitt geschafft: gleich noch einmal
+      runde++; const ohne = ![...fehler].some(k => k >= B.a && k <= B.e); fehler = new Set(); gesprungen = 0;
+      for (let k = B.a; k <= B.e; k++) { urteil[k] = undefined; kl(k, 'ok', false); kl(k, 'bad', false); kl(k, 'aus', false); }
+      i = B.a; F.start(i); return auftrag(`Runde ${runde} geschafft${ohne ? ', ohne Fehler' : ''}. `);
+    }
+    if (i >= N.length) return ende(); auftrag();
   }
-  function daneben(m) { const n = N[i]; fehler.add(i); blitz(m, 'nein'); const okt = (m - n.midi) % 12 === 0; sagen(name(m), okt ? 'Richtiger Name, aber eine andere Oktave.' : o.blind ? `Das war ${name(m)}. Such noch einmal.` : `Das war ${name(m)}. Gesucht ist ${n.name} ${wie(n)}`, 'falsch'); }
+  function akkOk(wie) { if (window.SPUR) SPUR.push([+jetzt().toFixed(2), 'akk', i, wie]); const k = i; F.start(i + 1); weiter({ k:[k], aus:[] }); }
+  function daneben(m) { const n = N[i]; fehler.add(i); blitz(m, 'nein'); const okt = !mehr(n) && (m - n.midi) % 12 === 0; sagen(name(m), okt ? 'Richtiger Name, aber eine andere Oktave.' : o.blind ? `Das war ${name(m)}. Such noch einmal.` : `Das war ${name(m)}. Gesucht ist ${mehr(n) ? akkText(n) : n.name + ' ' + wie(n)}`, 'falsch'); }
   function ende() {
-    fertig = true; det.erwartet = null; $('nach').innerHTML = ''; ziel(null); marke(); const erst = N.length - fehler.size;
+    fertig = true; if ($('neustart')) $('neustart').classList.add('an'); det.erwartet = null; $('nach').innerHTML = ''; ziel(null); marke(); const erst = N.length - fehler.size;
     let q; if (modus === 'takt') {
       const tr = urteil.filter(u => u === 'ok').length; q = Math.round(tr / N.length * 100); const m = abw.length ? abw.reduce((a, b) => a + b, 0) / abw.length : 0;
-      if (o.lied) S.best[p.id] = Math.max(S.best[p.id] || 0, q);
-      sagen('', `${tr} von ${N.length} Tönen im Takt getroffen.` + (tr && Math.abs(m) > .09 ? (m > 0 ? ' Du bist meist etwas spät dran.' : ' Du bist meist etwas zu früh.') : '') + (q < 70 ? ' Stell das Tempo langsamer und versuch es noch einmal.' : ''), q >= 70 ? 'gut' : '');
-    } else sagen('', erst === N.length ? `Geschafft, alle ${N.length} Töne auf Anhieb richtig.` : `Geschafft. ${erst} von ${N.length} Tönen auf Anhieb richtig.` + (gesprungen ? ` ${gesprungen} übersprungen, orange markiert.` : ''), 'gut');
-    if (o.lied) S.fertig[p.id] = 1; sichern();
+      if (o.lied) S.best[o.key] = Math.max(S.best[o.key] || 0, q);
+      sagen('', `${tr} von ${N.length} ${N.some(mehr) ? 'Einsätzen' : 'Tönen'} im Takt getroffen.` + (tr && Math.abs(m) > .09 ? (m > 0 ? ' Du bist meist etwas spät dran.' : ' Du bist meist etwas zu früh.') : '') + (q < 70 ? ' Stell das Tempo langsamer und versuch es noch einmal.' : ''), q >= 70 ? 'gut' : '');
+    } else if (o.uhr) {
+      const z = Math.round((jetzt() - uhr) * 10) / 10, b = S.best['z' + o.key], neu = !b || z < b; if (neu) S.best['z' + o.key] = z;
+      const f = fehler.size, zt = x => String(x).replace('.', ',');
+      sagen('', `${zt(z)} Sekunden, ${f ? f + (f === 1 ? ' Fehler' : ' Fehler') : 'ohne Fehler'}. ` + (neu ? (b ? `Neue Bestzeit! Vorher ${zt(b)} Sekunden.` : 'Das ist deine erste Bestzeit.') : `Bestzeit: ${zt(b)} Sekunden.`) + ' „Neu starten“ mischt neue Noten.', 'gut');
+    } else sagen('', erst === N.length ? `Geschafft, alle ${N.length} ${N.some(mehr) ? 'Einsätze' : 'Töne'} auf Anhieb richtig.` : `Geschafft. ${erst} von ${N.length} auf Anhieb richtig.` + (gesprungen ? ` ${gesprungen} übersprungen, orange markiert.` : ''), 'gut');
+    if (o.lied) S.fertig[o.key] = 1; sichern();
     if (p.ohne) box.innerHTML = '<div class="gross" style="color:var(--gruen)">Richtig</div>';
     o.fertig && o.fertig();
   }
+  // Akkord: einzeln gehörte oder angetippte Töne sammeln
+  function akkTon(m, t, finger) {
+    const n = N[i], frisch = v => ak.zeit[v] > t - (finger ? 1.5 : 3);
+    // genau dieser Ton, sonst ein gleichnamiger, der noch fehlt (bei Oktaven im Akkord)
+    const x = n.ms.includes(m) ? m : n.ms.find(v => eins(m, v) && !frisch(v)) ?? n.ms.find(v => eins(m, v)); if (x === undefined) return false;
+    ak.zeit[x] = t; blitz(m, 'gut'); const fehlt = n.ms.filter(v => !frisch(v));
+    if (!fehlt.length) { akkOk('einzeln'); return true; }
+    det.erwartet = fehlt[0]; return true;
+  }
   ansicht.ton = (m, t, finger) => {
-    if (fertig || modus === 'hoeren') return;
-    if (modus === 'warten') { const a = F.ton(m, false); if (a.art === 'treffer') weiter(a); else if (finger) daneben(m); return; }
-    const tol = Math.min(.38, .48 * sps); let b = -1, bd = tol;
-    N.forEach((n, k) => { if (urteil[k] || !passt(m, n)) return; const d = Math.abs(t - (t0 + n.t * sps)); if (d < bd) { bd = d; b = k; } });
-    if (b >= 0) { urteil[b] = 'ok'; kl(b, 'ok'); abw.push(t - (t0 + N[b].t * sps)); blitz(N[b].midi, 'gut'); }
+    if (fertig || modus === 'hoeren' || waehlen) return;
+    if (o.uhr && !uhr) uhr = Math.min(t, jetzt());
+    if (modus === 'warten') {
+      if (!finger && gehalten(m)) return;
+      if (mehr(N[i])) { if (akkTon(m, t, finger)) return; if (!finger) { const a = F.ton(m, false); if (a.art === 'treffer') weiter(a); } else daneben(m); return; }
+      const a = F.ton(m, false); if (a.art === 'treffer') weiter(a); else if (finger) daneben(m); return;
+    }
+    const tol = Math.min(.38, .48 * sps), B = bereich(); let b = -1, bd = tol;
+    for (let k = B.a; k <= B.e; k++) { const n = N[k]; if (urteil[k]) continue; const d = Math.abs(t - (t0 + n.t * sps));
+      if (mehr(n)) { if (d < tol && n.ms.some(v => eins(m, v))) { const z = akT[k] || (akT[k] = new Set()); z.add(n.ms.includes(m) ? m : n.ms.find(v => eins(m, v) && !z.has(v)) ?? m); if (z.size >= Math.min(2, n.ms.length) || finger && z.size === n.ms.length) treffer(k, t); } continue; }
+      if (passt(m, n) && d < bd) { bd = d; b = k; } }
+    if (b >= 0) treffer(b, t);
   };
-  ansicht.sicher = m => { if (fertig || modus !== 'warten') return; const a = F.ton(m, true); if (a.art === 'falsch') daneben(m); else if (a.art !== 'nichts') weiter(a); };
+  function treffer(k, t) { urteil[k] = 'ok'; kl(k, 'ok'); abw.push(t - (t0 + N[k].t * sps)); N[k].ms.forEach(m => blitz(m, 'gut')); }
+  // Neben gehaltenen Tönen meldet die Einzeltonerkennung manchmal Mischtöne. Ein falscher Ton zählt dort nur,
+  // wenn er auch im Spektrum deutlich zu sehen ist.
+  const echt = m => { if (!ana2 || !N[i].halt.length || passt(m, N[i])) return true; ana2.getFloatFrequencyData(spek); return AKK.da(spek, ac.sampleRate / ana2.fftSize, [m], schwelle() - 2, S.stimmung); };
+  ansicht.sicher = m => { if (fertig || modus !== 'warten' || waehlen || gehalten(m) || !echt(m)) return; if (mehr(N[i])) { if (N[i].ms.some(v => eins(m, v))) return; const a = F.ton(m, true); if (a.art !== 'nichts' && a.art !== 'falsch') weiter(a); return; } const a = F.ton(m, true); if (a.art === 'falsch') daneben(m); else if (a.art !== 'nichts') weiter(a); };
+  // Akkord im Spektrum suchen: alle Töne müssen zweimal hintereinander deutlich zu sehen sein
+  const schwelle = () => [0, 18, 17, 16, 16, 16, 15, 14][S.stufe] || 16;
+  function klingt(n, t) {
+    if (!ana2 || t < stumm) return false; ana2.getFloatFrequencyData(spek);
+    return AKK.da(spek, ac.sampleRate / ana2.fftSize, n.ms, schwelle(), S.stimmung);
+  }
   ansicht.takt = t => {
+    if (waehlen) return;
     if (modus === 'warten' && !fertig && strom && seit && t - seit > 6) { // hängt fest: Ausweg anbieten
-      seit = 0; $('nach').innerHTML = '<button class="klein" id="skip">Ton überspringen</button>'; if (S.mit && !o.blind) sagen(N[i].name, 'Nicht gehört? Spiel einfach den nächsten Ton weiter.');
+      seit = 0; $('nach').innerHTML = `<button class="klein" id="skip">${mehr(N[i]) ? 'Weiter' : 'Ton überspringen'}</button>`;
+      if (mehr(N[i])) sagen(N[i].sym || '', 'Nicht erkannt? Spiel die Töne einzeln nacheinander oder tippe auf „Weiter“.'); else if (S.mit && !o.blind) sagen(N[i].name, 'Nicht gehört? Spiel einfach den nächsten Ton weiter.');
       $('skip').onclick = () => { const k = i; F.start(i + 1); weiter({ k:[], aus:[k] }); };
     }
-    if (modus === 'warten' || fertig) return; const b = (t - t0) / sps;
+    // Wiederholter Ton, während die andere Hand noch klingt: Das Mikrofon hört ein Gemisch und der Anschlag geht unter.
+    // Dann zählt, dass genau dieser Ton kurz leiser wurde (Taste losgelassen) und deutlich wieder ansteigt.
+    if (modus === 'warten' && !fertig && N[i].wieder && ana && ana2 && t > stumm) {
+      // Pegel am Ton und einen Ganzton darunter und darüber: Nur wenn der Ton selbst am stärksten ansteigt, war er es
+      const n = N[i], f = 440 * 2 ** ((n.midi + S.stimmung - 69) / 12), v = [1, 2 ** (-2 / 12), 2 ** (2 / 12)].map(x => goertzel(puffer, ac.sampleRate, f * x)); pegelVerlauf.push([t, v]);
+      while (pegelVerlauf.length && t - pegelVerlauf[0][0] > .6) pegelVerlauf.shift();
+      const vor = pegelVerlauf.filter(([z]) => z < t - .02 && z > t - .17);
+      if (vor.length > 3) { const r = v.map((x, j) => x - Math.min(...vor.map(z => z[1][j]))); if (r[0] >= 8 && r[0] >= r[1] + 3 && r[0] >= r[2] + 3) ak.anstieg = t; }
+      if (ak.anstieg && t - ak.anstieg < .4) { ana2.getFloatFrequencyData(spek);
+        if (AKK.da(spek, ac.sampleRate / ana2.fftSize, [n.midi], schwelle(), S.stimmung)) { const a = F.ton(n.midi, false); if (a.art === 'treffer') { if (window.SPUR) SPUR.push([+t.toFixed(2), 'wieder', i]); return weiter(a); } } }
+    }
+    if (modus === 'warten' && !fertig && mehr(N[i]) && ana2) {
+      const n = N[i], vorher = i > 0 ? N[i - 1].ms : [], frisch = det.lastOnset >= ab0 - .05 || !n.ms.every(m => vorher.includes(m));
+      if (frisch && klingt(n, t)) { if (++ak.run >= 2) return akkOk('klang'); } else ak.run = 0;
+    }
+    if (modus === 'warten' || fertig) return; const b = (t - t0) / sps, B = bereich();
     if (modus === 'takt') {
       const s = Math.floor((b + p.vor) / p.u + 1e-3), z = p.beats / p.u; if (s !== zuletzt) {
         zuletzt = s; const k = ((s % z) + z) % z, tk = $('schlaege'); if (tk) [...tk.children].forEach((e, j) => e.classList.toggle('an', j === k));
-        if (b < -.05) { const e = p.vor / p.u + 1; sagen(k + 1, p.vor && b >= -p.vor - .01 ? `Einzähler. Du setzt ${e % 1 ? 'kurz nach' : 'auf'} der ${Math.floor(e)} ein.` : 'Einzähler, gleich geht es los.'); ziel(N[0].midi, S.finger ? N[0].f : ''); }
+        if (b < B.tA - einB - .01) sagen('', (rundeText ? rundeText + ' ' : '') + 'Gleich geht es los.');
+        else if (b < B.tA - .05) { const e = p.vor / p.u + 1; sagen(k + 1, (rundeText ? rundeText + ' ' : '') + (p.vor && !B.tA && b >= -p.vor - .01 ? `Einzähler. Du setzt ${e % 1 ? 'kurz nach' : 'auf'} der ${Math.floor(e)} ein.` : 'Einzähler, gleich geht es los.')); ziel(N[B.a].ms, S.finger ? N[B.a].fs : []); }
         else if (!los) { los = true; sagen('', 'Spiel mit der blauen Markierung.'); }
       }
-      { let k = 0; while (k + 1 < N.length && b >= N[k + 1].t - .15) k++; det.erwartet = N[k].midi; }
-      N.forEach((n, k) => { if (!urteil[k] && t > t0 + n.t * sps + .55) { urteil[k] = 'bad'; kl(k, 'bad'); } });
+      { let k = B.a; while (k + 1 <= B.e && b >= N[k + 1].t - .15) k++; det.erwartet = N[k].ms[0]; }
+      for (let k = B.a; k <= B.e; k++) { const n = N[k]; if (urteil[k]) continue; const d = t - (t0 + n.t * sps);
+        if (mehr(n) && d > -.12 && d < .45) { if (klingt(n, t)) { akT['s' + k] = (akT['s' + k] || 0) + 1; if (akT['s' + k] >= 2) treffer(k, t - .1); } else akT['s' + k] = 0; }
+        if (d > .55) { urteil[k] = 'bad'; kl(k, 'bad'); } }
     }
-    let k = i; while (k + 1 < N.length && b >= N[k + 1].t) k++;
-    if (k !== i) { i = k; marke(); ziel(N[i].midi, S.finger ? N[i].f : ''); }
-    if (b > p.lang + (modus === 'takt' ? .6 / sps : .2)) { if (modus === 'hoeren') neu('warten'); else ende(); }
+    let k = i; while (k + 1 <= B.e && b >= N[k + 1].t) k++;
+    if (k !== i && k >= 0) { i = k; marke(); ziel(N[i].ms, S.finger ? N[i].fs : []); }
+    if (b > B.tE + (modus === 'takt' ? .6 / sps : .2)) {
+      if (modus === 'hoeren') return wahl ? neu('hoeren') : neu('warten');
+      if (!wahl) return ende();
+      // Im Takt mit Abschnitt: auswerten, auf Wunsch schneller werden, dann wieder einzählen
+      runde++; let tr = 0; for (let j = B.a; j <= B.e; j++) if (urteil[j] === 'ok') tr++;
+      const alle = tr === B.e - B.a + 1, tp = $('tempo'); rundeText = `Runde ${runde}: ${tr} von ${B.e - B.a + 1}.`;
+      if (alle && S.schneller && tp && +tp.value < 120) { tp.value = Math.min(120, +tp.value + 4); $('tempowert').textContent = tp.value; S.tempo[o.key] = +tp.value; sichern(); rundeText += ` Jetzt Tempo ${tp.value}.`; }
+      neu('takt');
+    }
   };
-  ansicht.groesse = () => { klaviatur(Math.min(...N.map(n => n.midi)), Math.max(...N.map(n => n.midi))); malen(); if (modus === 'warten' && !fertig) auftrag(); };
-  box.onclick = e => { const n = e.target.closest('.n'); if (n && modus === 'warten') { const k = +n.dataset.i; neu('warten', k); } };
-  const m = $('modi'); if (m) m.onclick = e => { const b = e.target.closest('button'); if (b) neu(b.dataset.m); };
+  const alleMs = p.teile.flatMap(n => TONE(n).map(x => x.midi));
+  ansicht.groesse = () => { klaviatur(Math.min(...alleMs), Math.max(...alleMs)); malen(); if (modus === 'warten' && !fertig) auftrag(); };
+  box.onclick = e => {
+    if (waehlen) { const z = e.target.closest('[data-t]'); if (!z) return; const bt = +z.dataset.t;
+      if (waehlen === 1) { w0 = bt; waehlen = 2; malen(); sagen('', `${taktName(p, bt)} ist der Anfang. Tippe jetzt auf den letzten Takt. Soll es nur dieser eine sein, tippe ihn noch einmal an.`); return; }
+      wahl = [Math.min(w0, bt), Math.max(w0, bt)]; waehlen = 0; runde = 0; rundeText = ''; abschnittKnopf(); malen(); neu(modus); if (modus === 'warten') auftrag(`${bereichName()} wird wiederholt. `); return; }
+    const n = e.target.closest('.n'); if (n && n.dataset.i !== undefined && modus === 'warten') { const k = +n.dataset.i; neu('warten', k); }
+  };
+  const ab = $('abschnitt'); if (ab) ab.onclick = () => {
+    if (waehlen || wahl) { waehlen = 0; wahl = null; abschnittKnopf(); malen(); neu(modus); return; }
+    ruhe(); waehlen = 1; ziel(null); det.erwartet = null; abschnittKnopf(); malen(); $('nach').innerHTML = ''; sagen('', 'Tippe in den Noten auf den ersten Takt, den du wiederholen möchtest.');
+  };
+  const m = $('modi'); if (m) m.onclick = e => { const b = e.target.closest('button'); if (b && !waehlen) { runde = 0; rundeText = ''; neu(b.dataset.m); } };
+  const ns = $('neustart'); if (ns) ns.onclick = () => { if (waehlen) return; runde = 0; rundeText = ''; o.neustart ? o.neustart() : neu(modus); }; // gleicher Modus, von vorn
   const op = $('opt'); if (op) op.oninput = e => {
     const x = e.target; if (x.id === 'tempo') { $('tempowert').textContent = x.value; S.tempo[o.key] = +x.value; if (modus !== 'warten') neu(modus); }
-    else { S[x.dataset.o] = x.checked; if (modus === 'takt' && x.dataset.o === 'klick') neu(modus); else ansicht.groesse(); } sichern();
+    else { S[x.dataset.o] = x.checked; if (x.dataset.o === 'schneller') {} else if (modus === 'takt' && x.dataset.o === 'klick') neu(modus); else ansicht.groesse(); } sichern();
   };
-  ansicht.groesse(); neu();
+  abschnittKnopf(); ansicht.groesse(); neu();
   return { neu };
 }
 const schalter = (k, t) => `<label><input type="checkbox" id="o-${k}" data-o="${k}" ${S[k] ? 'checked' : ''}>${t}</label>`;
-function leiste(p, key, mitModi, bpm) {
+function leiste(p, key, mitModi, bpm, mitNeu = true) {
   return `<div class="leiste"><div id="status" aria-live="polite"></div><span id="nach" style="display:contents"></span>
+    ${mitModi && p.takte && p.takte.length > 2 ? '<button class="klein" id="abschnitt">Abschnitt wiederholen</button>' : ''}${mitNeu ? '<button class="klein" id="neustart"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10a6.5 6.5 0 1 0 2-4.7"/><path d="M3.2 2.8v3.6h3.6"/></svg>Neu starten</button>' : ''}
     ${mitModi ? `<div class="modi" id="modi"><button data-m="warten">Üben</button><button data-m="hoeren">Anhören</button><button data-m="takt">Im Takt</button></div>
-    <div class="opt" id="opt">${schalter('namen', 'Notennamen')}${schalter('finger', 'Fingersatz')}${schalter('mit', 'Verpasste Töne überspringen')}<label>Tempo <input type="range" id="tempo" min="40" max="120" step="2" value="${bpm}"><span id="tempowert">${bpm}</span></label>${schalter('klick', 'Klick mitlaufen lassen')}<span class="takt" id="schlaege" style="visibility:hidden">${'<i></i>'.repeat(p.beats / (p.u || 1))}</span></div>` : ''}</div>`;
+    <div class="opt" id="opt">${schalter('namen', 'Notennamen')}${schalter('finger', 'Fingersatz')}${schalter('mit', 'Verpasste Töne überspringen')}<label>Tempo <input type="range" id="tempo" min="40" max="120" step="2" value="${bpm}"><span id="tempowert">${bpm}</span></label>${schalter('klick', 'Klick mitlaufen lassen')}${schalter('schneller', 'Nach fehlerfreier Runde schneller')}<span class="takt" id="schlaege" style="visibility:hidden">${'<i></i>'.repeat(p.beats / (p.u || 1))}</span></div>` : ''}</div>`;
 }
+const ROH = Object.fromEntries(SONGS.map(s => [s.id, s]));
+// Lied mit Stufen: Leicht, Original, Mit Begleitung. Hände: beide, rechts, links
 function liedseite(p) {
-  wechsel(p.title, true); ansicht = { zurueck:() => liedseite(p) }; const bpm = S.tempo[p.id] || Math.round(p.bpm * .75 / 2) * 2;
-  $('blatt').innerHTML = `<div class="spiel">${p.eigen ? '<div class="hinweis hz"><span>Eigenes Lied. Etwas stimmt nicht?</span><button class="klein" id="bearb">Bearbeiten</button></div>' : `<p class="hinweis">${p.hint}</p>`}<div id="noten"></div>${leiste(p, p.id, true, bpm)}</div>`;
+  wechsel(p.title, true); ansicht = { zurueck:() => liedseite(p) };
+  const roh = ROH[p.id], st = roh && roh.stufen ? (S.lstufe || {})[p.id] ?? 1 : null;
+  if (st !== null) p = stueck({ ...roh, ...roh.stufen[st], id:p.id });
+  const key = st !== null && st !== 1 ? p.id + '-' + st : p.id, hand = p.zwei ? (S.hand || {})[p.id] || 'b' : 'b', bpm = S.tempo[key] || Math.round(p.bpm * .75 / 2) * 2;
+  const knopf = (k, v, t, an) => `<button data-${k}="${v}" aria-pressed="${an}">${t}</button>`;
+  const wahl = st === null ? '' : `<div class="lstufen"><div class="modi" id="stufen" role="group" aria-label="Schwierigkeit">${roh.stufen.map((x, j) => knopf('st', j, x.name, j === st)).join('')}</div>${p.zwei ? `<div class="modi" id="haende" role="group" aria-label="Hände">${[['b', 'Beide Hände'], ['r', 'Rechts'], ['l', 'Links']].map(([v, t]) => knopf('h', v, t, v === hand)).join('')}</div>` : ''}</div>`;
+  $('blatt').innerHTML = `<div class="spiel">${p.eigen ? '<div class="hinweis hz"><span>Eigenes Lied. Etwas stimmt nicht?</span><button class="klein" id="bearb">Bearbeiten</button></div>' : `<div class="hinweis">${wahl}<p>${p.hint}</p></div>`}<div id="noten"></div>${leiste(p, key, true, bpm)}</div>`;
   if (p.eigen) $('bearb').onclick = () => editor(p.eigen);
-  const s = spieler(p, { lied:true, key:p.id, fertig:() => { $('nach').innerHTML = '<button class="knopf" id="nochmal">Noch einmal</button>'; $('nochmal').onclick = () => s.neu(); } });
+  const sw = $('stufen'); if (sw) sw.onclick = e => { const b = e.target.closest('[data-st]'); if (!b) return; S.lstufe = { ...S.lstufe, [p.id]:+b.dataset.st }; sichern(); liedseite(p); };
+  const hw = $('haende'); if (hw) hw.onclick = e => { const b = e.target.closest('[data-h]'); if (!b) return; S.hand = { ...S.hand, [p.id]:b.dataset.h }; sichern(); liedseite(p); };
+  spieler(p, { lied:true, key, hand });
 }
-function lektion(l, k) {
+function lektion(l, k, r = 0) {
   const s = l.schritte[k], letzter = k === l.schritte.length - 1; wechsel(l.title, true); ansicht = { zurueck:() => lektion(l, k) };
-  const p = s.n || s.zufall ? stueck({ ...s, n:s.n || zufallsreihe(s.zufall) }) : null, key = l.id + k, bpm = S.tempo[key] || s.bpm || 60;
-  $('blatt').innerHTML = `<div class="spiel"><div class="lektion"><h2>${s.h}</h2><div class="punkte" aria-label="Schritt ${k + 1} von ${l.schritte.length}">${l.schritte.map((_, j) => `<i class="${j < k ? 'da' : j === k ? 'jetzt' : ''}"></i>`).join('')}</div><p>${s.p}</p></div><div id="noten"></div>${leiste(p || { beats:4 }, key, !!s.modi, bpm)}</div>`;
+  const p = s.n || s.zufall || s.blitz ? stueck({ ...s, n:s.n || (s.blitz ? zufallsreihe(s.blitz.map(x => x + ' '), 12) : zufallsreihe(s.zufall)) }) : null, key = l.id + k, bpm = S.tempo[key] || s.bpm || 60;
+  $('blatt').innerHTML = `<div class="spiel"><div class="lektion"><h2>${s.h}</h2><div class="punkte" role="group" aria-label="Schritt ${k + 1} von ${l.schritte.length}">${l.schritte.map((_, j) => `<button data-k="${j}" class="${j < k ? 'da' : j === k ? 'jetzt' : ''}" aria-label="Schritt ${j + 1}"${j === k ? ' aria-current="step"' : ''}><i></i></button>`).join('')}</div><p>${s.p}</p></div><div id="noten"></div>${leiste(p || { beats:4 }, key, !!s.modi, bpm, !!p || !!s.hoer)}</div>`;
   const weiter = () => { if (letzter) { S.fertig[l.id] = 1; sichern(); } };
-  const knoepfe = nochmal => { $('nach').innerHTML = (nochmal ? '<button class="knopf leer" id="nochmal">Noch einmal</button>' : '') + `<button class="knopf" id="vor">${letzter ? 'Lektion abschließen' : 'Weiter'}</button>`; if (nochmal) $('nochmal').onclick = () => lektion(l, k); $('vor').onclick = () => { weiter(); letzter ? start() : lektion(l, k + 1); }; };
+  // Schritte per Wischen oder Antippen der Punkte wechseln; am Rand stößt die Seite kurz an
+  const sp = $('blatt').querySelector('.spiel'), n = l.schritte.length;
+  const geh = j => { if (j === k) return; if (j < 0 || j >= n) { sp.classList.remove('stoss', 'von-r', 'von-l'); void sp.offsetWidth; sp.classList.add('stoss'); return; } lektion(l, j, j > k ? 1 : -1); };
+  if (n > 1) { sp.classList.add('wisch'); if (r) sp.classList.add(r > 0 ? 'von-r' : 'von-l'); wischen(sp, () => geh(k + 1), () => geh(k - 1)); sp.querySelector('.punkte').onclick = e => { const b = e.target.closest('[data-k]'); if (b) geh(+b.dataset.k); }; }
+  const knoepfe = () => { $('nach').innerHTML = `<button class="knopf" id="vor">${letzter ? 'Lektion abschließen' : 'Weiter'}</button>`; $('vor').onclick = () => { weiter(); letzter ? start(l.id) : lektion(l, k + 1, 1); }; };
+  if (s.hoer) return nachspielen(l, k, s, knoepfe);
   if (!p) {
     const auf = () => { klaviatur(); (s.merk || []).forEach(m => taste(m, 'merk', true)); for (const m in s.finger || {}) { const e = tEl(m); if (e) { e.classList.add('merk'); const x = e.querySelector('em'); x.textContent = s.finger[m]; x.style.display = 'block'; } } };
     auf(); ansicht.groesse = auf; $('noten').className = 'mitte';
-    $('noten').innerHTML = s.merk ? gruppenbild() : handbild(); $('status').innerHTML = '<span>Schau unten auf die Tasten. Du kannst sie antippen.</span>'; knoepfe(false); return;
+    $('noten').innerHTML = s.merk ? gruppenbild() : handbild(); $('status').innerHTML = '<span>Schau unten auf die Tasten. Du kannst sie antippen.</span>'; knoepfe(); return;
   }
-  spieler(p, { key, blind:s.blind, namen:s.namen, fertig:() => knoepfe(true) });
+  // zufällige Übungen bekommen beim Neustart eine neue Reihenfolge
+  spieler(p, { key, blind:s.blind || !!s.blitz, uhr:!!s.blitz, namen:s.namen, fertig:knoepfe, neustart:s.zufall || s.blitz ? () => lektion(l, k) : null });
+}
+// Wischgeste: waagerecht, deutlich und zügig; Schieberegler und Eingabefelder bleiben frei
+function wischen(el, links, rechts) {
+  let a = null;
+  el.addEventListener('touchstart', e => { const t = e.touches[0]; a = e.touches.length === 1 && !e.target.closest('input,select,textarea') ? { x:t.clientX, y:t.clientY, z:performance.now() } : null; }, { passive:true });
+  el.addEventListener('touchmove', e => { if (e.touches.length > 1) a = null; }, { passive:true });
+  el.addEventListener('touchcancel', () => { a = null; });
+  el.addEventListener('touchend', e => {
+    if (!a) return; const t = e.changedTouches[0], dx = t.clientX - a.x, dy = t.clientY - a.y, dauer = performance.now() - a.z; a = null;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy) && dauer < 900) (dx < 0 ? links : rechts)();
+  }, { passive:true });
 }
 /* Erklärbilder */
 function gruppenbild() {
